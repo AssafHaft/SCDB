@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T08:40:23.354Z",
+  "updatedAt": "2026-11-29T08:45:22.922Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -89,7 +89,7 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 12,
             "left": 10
           },
           "disabled": false,
@@ -199,7 +199,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 14,
+            "right": 15,
             "left": 8
           },
           "disabled": false,
@@ -285,12 +285,20 @@
           "start": "13:00",
           "end": "14:00",
           "level": "L2",
-          "name": "Improvers (M2)",
+          "name": "שבט קהילת הנובה",
           "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
-            "right": 16,
+            "right": 10,
             "left": 17
+          },
+          "sideNames": {
+            "right": "שבט קהילת הנובה",
+            "left": "Improvers (M2)"
+          },
+          "sideNamesEn": {
+            "right": "Improvers (M2) including free wetsuit & softboard",
+            "left": "Improvers (M2) including free wetsuit & softboard"
           },
           "disabled": false,
           "open": true,
