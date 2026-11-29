@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T09:40:21.744Z",
+  "updatedAt": "2026-11-29T09:45:23.230Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -74,8 +74,8 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 4,
-            "left": 5
+            "right": 3,
+            "left": 4
           },
           "disabled": false,
           "open": true,
@@ -90,7 +90,7 @@
           "zone": "reef",
           "places": {
             "right": 11,
-            "left": 8
+            "left": 7
           },
           "disabled": false,
           "open": true,
