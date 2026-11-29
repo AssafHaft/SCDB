@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:20:24.454Z",
+  "updatedAt": "2026-11-29T14:25:19.641Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -179,7 +179,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 9,
             "left": 4
           },
           "disabled": false,
@@ -199,7 +199,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 13,
             "left": 4
           },
           "disabled": false,
@@ -455,7 +455,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 10
           },
           "disabled": false,
