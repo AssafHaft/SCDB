@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:50:22.594Z",
+  "updatedAt": "2026-11-30T12:55:19.977Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -142,7 +142,7 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 4,
+            "right": 5,
             "left": 1
           },
           "disabled": false,
@@ -254,7 +254,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 10
           },
           "disabled": false,
@@ -601,19 +601,19 @@
           "start": "18:00",
           "end": "19:00",
           "level": "L2",
-          "name": "דארנא",
-          "nameEn": "",
+          "name": "Improvers (M2)",
+          "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
             "right": 20,
             "left": 20
           },
           "sideNames": {
-            "right": "דארנא",
+            "right": "Improvers (M2)",
             "left": "Improvers (M2)"
           },
           "sideNamesEn": {
-            "right": "",
+            "right": "Improvers (M2) including free wetsuit & softboard",
             "left": "Improvers (M2)"
           },
           "disabled": false,
