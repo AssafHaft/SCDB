@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T09:05:21.431Z",
+  "updatedAt": "2026-12-01T09:10:25.349Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -89,8 +89,8 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 16,
-            "left": 10
+            "right": 15,
+            "left": 11
           },
           "disabled": false,
           "open": true,
@@ -214,7 +214,7 @@
           "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
-            "right": 18,
+            "right": 17,
             "left": 17
           },
           "disabled": false,
@@ -347,22 +347,6 @@
       "date": "2026-12-03",
       "sessions": [
         {
-          "start": "06:30",
-          "end": "08:00",
-          "level": "L0",
-          "name": "שיעור גלישה למתחילים ב Bay - בוגרים מעל גיל 16",
-          "nameEn": "Beginners lesson in the Bay - Over 16 years",
-          "zone": "bay",
-          "side": "left",
-          "ageGroup": "adults",
-          "places": {
-            "bay": 0
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
           "start": "07:00",
           "end": "08:00",
           "level": "L2",
@@ -390,22 +374,6 @@
           },
           "disabled": false,
           "open": true,
-          "special": false
-        },
-        {
-          "start": "08:30",
-          "end": "10:00",
-          "level": "L0",
-          "name": "שיעור גלישה למתחילים ב Bay - בוגרים מעל גיל 16",
-          "nameEn": "Beginners lesson in the Bay - Over 16 years",
-          "zone": "bay",
-          "side": "right",
-          "ageGroup": "adults",
-          "places": {
-            "bay": 0
-          },
-          "disabled": false,
-          "open": false,
           "special": false
         },
         {
