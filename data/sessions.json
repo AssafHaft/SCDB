@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T17:00:36.737Z",
+  "updatedAt": "2026-12-01T17:05:21.785Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -259,10 +259,10 @@
           "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 1
+            "right": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
