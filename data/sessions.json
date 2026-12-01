@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T19:40:34.647Z",
+  "updatedAt": "2026-12-01T19:45:21.993Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -254,27 +254,13 @@
         {
           "start": "12:00",
           "end": "13:00",
-          "level": "L6",
-          "name": "Pro (T2+B2)",
-          "nameEn": "Pro (T2+B2)",
-          "zone": "reef",
-          "places": {
-            "right": 0
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "12:00",
-          "end": "13:00",
           "level": "L7",
           "name": "Ocean T (T3)",
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 11,
-            "left": 11
+            "right": 12,
+            "left": 12
           },
           "disabled": false,
           "open": true,
