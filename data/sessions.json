@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T09:20:22.465Z",
+  "updatedAt": "2026-12-02T09:25:18.992Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -99,13 +99,13 @@
         {
           "start": "14:00",
           "end": "15:00",
-          "level": "L7",
-          "name": "Turns to Barrels",
-          "nameEn": "Turns to Barrels",
+          "level": "L6",
+          "name": "Pro (T2+B2)",
+          "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 12,
-            "left": 12
+            "right": 15,
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -431,7 +431,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 11
+            "left": 12
           },
           "disabled": false,
           "open": true,
