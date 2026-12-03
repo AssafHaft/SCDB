@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T08:55:21.589Z",
+  "updatedAt": "2026-12-03T09:00:34.357Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -180,8 +180,8 @@
           "start": "08:00",
           "end": "09:00",
           "level": "L5",
-          "name": "T-Time Mega Turns (T1+T2)",
-          "nameEn": "T-Time Mega Turns (T1+T2)",
+          "name": "Expert (T2 Only)",
+          "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
             "right": 15,
@@ -275,7 +275,7 @@
           "nameEn": "Secret Spot (New M3)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 13,
             "left": 12
           },
           "disabled": false,
