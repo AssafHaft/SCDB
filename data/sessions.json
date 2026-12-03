@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T09:10:22.580Z",
+  "updatedAt": "2026-12-03T09:15:32.102Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -214,7 +214,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 14,
             "left": 15
           },
           "disabled": false,
@@ -229,7 +229,7 @@
           "nameEn": "Beginners Plus ()",
           "zone": "reef",
           "places": {
-            "right": 10,
+            "right": 9,
             "left": 5
           },
           "disabled": false,
@@ -290,7 +290,7 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 17,
+            "right": 16,
             "left": 17
           },
           "disabled": false,
@@ -367,7 +367,7 @@
           "end": "11:00",
           "level": "L3",
           "name": "Intermediate (M3)",
-          "nameEn": "Secret Spot (New M3)",
+          "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
             "right": 18,
