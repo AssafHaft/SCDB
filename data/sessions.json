@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:10:22.871Z",
+  "updatedAt": "2026-12-04T09:15:21.929Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -121,7 +121,7 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 17
+            "left": 16
           },
           "disabled": false,
           "open": true,
@@ -251,22 +251,6 @@
           },
           "disabled": false,
           "open": true,
-          "special": false
-        },
-        {
-          "start": "14:30",
-          "end": "16:00",
-          "level": "L0",
-          "name": "שיעור גלישה למתחילים ב Bay - בוגרים מעל גיל 16",
-          "nameEn": "Beginners lesson in the Bay - Over 16 years",
-          "zone": "bay",
-          "side": "left",
-          "ageGroup": "adults",
-          "places": {
-            "bay": 0
-          },
-          "disabled": false,
-          "open": false,
           "special": false
         },
         {
