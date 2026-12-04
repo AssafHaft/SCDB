@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T07:40:22.462Z",
+  "updatedAt": "2026-12-04T07:45:22.563Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -226,38 +226,6 @@
           "start": "12:30",
           "end": "14:00",
           "level": "L0",
-          "name": "שיעור גלישה למתחילים ב Bay - בוגרים מעל גיל 16",
-          "nameEn": "Beginners lesson in the Bay - Over 16 years",
-          "zone": "bay",
-          "side": "right",
-          "ageGroup": "adults",
-          "places": {
-            "bay": 24
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "12:30",
-          "end": "14:00",
-          "level": "L0",
-          "name": "שיעור גלישה למתחילים ב Bay - ילדים 7-10",
-          "nameEn": "Beginners lesson in the Bay - ages 7-10",
-          "zone": "bay",
-          "side": "left",
-          "ageGroup": "children",
-          "places": {
-            "bay": 24
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "12:30",
-          "end": "14:00",
-          "level": "L0",
           "name": "שיעור גלישה למתחילים ב Bay - ילדים 11-16",
           "nameEn": "Beginners lesson in the Bay - ages 11-16",
           "zone": "bay",
@@ -288,13 +256,13 @@
         {
           "start": "14:00",
           "end": "15:00",
-          "level": "L3",
-          "name": "Intermediate (M3)",
-          "nameEn": "Intermediate (M3)",
+          "level": "L5",
+          "name": "Expert (T2 Only)",
+          "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 18,
-            "left": 18
+            "right": 15,
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -326,10 +294,10 @@
           "side": "right",
           "ageGroup": "children",
           "places": {
-            "bay": 11
+            "bay": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -342,10 +310,10 @@
           "side": "left",
           "ageGroup": "adults",
           "places": {
-            "bay": 23
+            "bay": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -386,11 +354,11 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 14,
-            "left": 15
+            "right": 0,
+            "left": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         }
       ]
