@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T06:35:18.346Z",
+  "updatedAt": "2026-12-05T06:40:21.981Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -30,7 +30,7 @@
           "zone": "reef",
           "places": {
             "right": 8,
-            "left": 8
+            "left": 7
           },
           "disabled": false,
           "open": true,
@@ -74,7 +74,7 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 17,
+            "right": 18,
             "left": 17
           },
           "disabled": false,
@@ -100,8 +100,8 @@
           "start": "14:00",
           "end": "15:00",
           "level": "L5",
-          "name": "T-Time Mega Turns (T1+T2)",
-          "nameEn": "T-Time Mega Turns (T1+T2)",
+          "name": "Expert (T2 Only)",
+          "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
             "right": 15,
