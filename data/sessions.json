@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T14:00:34.707Z",
+  "updatedAt": "2026-12-06T14:05:21.132Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -258,20 +258,6 @@
       "date": "2026-12-08",
       "sessions": [
         {
-          "start": "07:00",
-          "end": "08:00",
-          "level": "L5",
-          "name": "T-Time Mega Turns (T1+T2)",
-          "nameEn": "T-Time Mega Turns (T1+T2)",
-          "zone": "reef",
-          "places": {
-            "right": 0
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
           "start": "08:00",
           "end": "09:00",
           "level": "L5",
@@ -279,7 +265,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 14,
             "left": 5
           },
           "disabled": false,
