@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T08:30:29.266Z",
+  "updatedAt": "2026-12-06T08:35:22.552Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -74,7 +74,7 @@
           "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
-            "right": 18,
+            "right": 17,
             "left": 16
           },
           "disabled": false,
@@ -247,21 +247,6 @@
           "places": {
             "right": 18,
             "left": 18
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "17:00",
-          "end": "18:00",
-          "level": "L2",
-          "name": "Improvers (M2)",
-          "nameEn": "Improvers (M2)",
-          "zone": "reef",
-          "places": {
-            "right": 20,
-            "left": 0
           },
           "disabled": false,
           "open": true,
