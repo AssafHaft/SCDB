@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T08:25:18.604Z",
+  "updatedAt": "2026-12-06T08:30:29.266Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -89,7 +89,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 12,
             "left": 15
           },
           "disabled": false,
@@ -170,40 +170,8 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 11,
+            "right": 12,
             "left": 12
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "11:30",
-          "end": "13:00",
-          "level": "L0",
-          "name": "שיעור גלישה לילדים מתחילים (גיל: 11-16 ) - ספשייל חנוכה",
-          "nameEn": "Special L0 Bay",
-          "zone": "bay",
-          "side": "right",
-          "ageGroup": "children",
-          "places": {
-            "bay": 9
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "11:30",
-          "end": "13:00",
-          "level": "L0",
-          "name": "שיעור גלישה לילדים מתחילים (גיל: 7-10 ) - ספשייל חנוכה",
-          "nameEn": "Special L0 Bay",
-          "zone": "bay",
-          "side": "right",
-          "ageGroup": "children",
-          "places": {
-            "bay": 9
           },
           "disabled": false,
           "open": true,
@@ -293,7 +261,7 @@
           "zone": "reef",
           "places": {
             "right": 20,
-            "left": 20
+            "left": 0
           },
           "disabled": false,
           "open": true,
