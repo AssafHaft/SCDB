@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T09:20:23.074Z",
+  "updatedAt": "2026-12-06T09:25:18.052Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -110,10 +110,10 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 15
+            "left": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -156,7 +156,7 @@
           "zone": "reef",
           "places": {
             "right": 12,
-            "left": 19
+            "left": 0
           },
           "disabled": false,
           "open": true,
@@ -170,11 +170,11 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 0,
             "left": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -185,11 +185,11 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 9,
-            "left": 20
+            "right": 0,
+            "left": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -200,7 +200,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 0,
             "left": 14
           },
           "disabled": false,
@@ -216,7 +216,7 @@
           "zone": "reef",
           "places": {
             "right": 17,
-            "left": 18
+            "left": 0
           },
           "disabled": false,
           "open": true,
@@ -230,11 +230,11 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 16,
-            "left": 18
+            "right": 0,
+            "left": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -246,7 +246,7 @@
           "zone": "reef",
           "places": {
             "right": 18,
-            "left": 18
+            "left": 0
           },
           "disabled": false,
           "open": true,
