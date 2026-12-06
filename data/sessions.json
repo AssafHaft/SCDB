@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T05:40:24.178Z",
+  "updatedAt": "2026-12-06T05:45:21.534Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -136,21 +136,6 @@
           "places": {
             "right": 12,
             "left": 12
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "17:00",
-          "end": "18:00",
-          "level": "L4",
-          "name": "Advanced (T1 Only)",
-          "nameEn": "Advanced (T1 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 18,
-            "left": 18
           },
           "disabled": false,
           "open": true,
