@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T05:10:23.760Z",
+  "updatedAt": "2026-12-08T05:15:22.164Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -277,21 +277,6 @@
           "places": {
             "right": 18,
             "left": 15
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "15:00",
-          "end": "16:00",
-          "level": "L3",
-          "name": "Intermediate (M3)",
-          "nameEn": "Intermediate (M3)",
-          "zone": "reef",
-          "places": {
-            "right": 18,
-            "left": 18
           },
           "disabled": false,
           "open": true,
