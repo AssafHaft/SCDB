@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T08:40:23.946Z",
+  "updatedAt": "2026-12-08T08:45:21.732Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -76,7 +76,7 @@
           "side": "left",
           "ageGroup": "adults",
           "places": {
-            "bay": 21
+            "bay": 20
           },
           "disabled": false,
           "open": true,
@@ -105,7 +105,7 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 10,
+            "right": 9,
             "left": 14
           },
           "disabled": false,
@@ -166,7 +166,7 @@
           "zone": "reef",
           "places": {
             "right": 3,
-            "left": 14
+            "left": 15
           },
           "disabled": false,
           "open": true,
