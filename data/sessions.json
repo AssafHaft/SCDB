@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T19:40:30.163Z",
+  "updatedAt": "2026-12-09T19:45:22.682Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -199,7 +199,7 @@
           "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 14,
             "left": 20
           },
           "disabled": false,
@@ -215,23 +215,7 @@
           "zone": "reef",
           "places": {
             "right": 16,
-            "left": 14
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "11:30",
-          "end": "13:00",
-          "level": "L0",
-          "name": "שיעור גלישה לבוגרים מתחילים (16+) - ספשייל חנוכה",
-          "nameEn": "Special L0 Bay",
-          "zone": "bay",
-          "side": "left",
-          "ageGroup": "adults",
-          "places": {
-            "bay": 5
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -291,7 +275,7 @@
           "zone": "reef",
           "places": {
             "right": 12,
-            "left": 8
+            "left": 9
           },
           "disabled": false,
           "open": true,
@@ -340,7 +324,7 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 17,
+            "right": 18,
             "left": 18
           },
           "disabled": false,
