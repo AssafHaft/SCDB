@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T07:50:25.027Z",
+  "updatedAt": "2026-12-10T07:55:21.023Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -247,10 +247,10 @@
           "side": "right",
           "ageGroup": "adults",
           "places": {
-            "bay": 1
+            "bay": 0
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
