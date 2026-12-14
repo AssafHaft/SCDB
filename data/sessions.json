@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T13:20:23.396Z",
+  "updatedAt": "2026-12-14T13:25:20.036Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -162,21 +162,6 @@
       "date": "2026-12-15",
       "sessions": [
         {
-          "start": "08:00",
-          "end": "09:00",
-          "level": "L5",
-          "name": "T-Time Mega Turns (T1+T2)",
-          "nameEn": "T-Time Mega Turns (T1+T2)",
-          "zone": "reef",
-          "places": {
-            "right": 15,
-            "left": 15
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
           "start": "09:00",
           "end": "10:00",
           "level": "L2",
@@ -291,21 +276,6 @@
           "places": {
             "right": 15,
             "left": 15
-          },
-          "disabled": false,
-          "open": true,
-          "special": false
-        },
-        {
-          "start": "17:00",
-          "end": "18:00",
-          "level": "L2",
-          "name": "Improvers (M2)",
-          "nameEn": "Improvers (M2) including free wetsuit & softboard",
-          "zone": "reef",
-          "places": {
-            "right": 20,
-            "left": 20
           },
           "disabled": false,
           "open": true,
