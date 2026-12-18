@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T13:55:23.803Z",
+  "updatedAt": "2026-12-18T14:00:33.138Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -194,7 +194,7 @@
             "left": 8
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         }
       ]
@@ -317,7 +317,7 @@
           "nameEn": "FlowM2 ()",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 11,
             "left": 18
           },
           "disabled": false,
@@ -363,7 +363,7 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 17,
+            "right": 19,
             "left": 19
           },
           "disabled": false,
