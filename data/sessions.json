@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T07:45:20.184Z",
+  "updatedAt": "2026-12-18T07:50:18.443Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -68,7 +68,7 @@
           "nameEn": "Pro (New T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 5,
+            "right": 4,
             "left": 6
           },
           "disabled": false,
@@ -113,7 +113,7 @@
           "nameEn": "Secret Spot (New M3)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 14,
             "left": 4
           },
           "disabled": false,
@@ -190,8 +190,8 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 10,
-            "left": 12
+            "right": 9,
+            "left": 13
           },
           "disabled": false,
           "open": true,
