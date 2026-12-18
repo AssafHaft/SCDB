@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:05:23.253Z",
+  "updatedAt": "2026-12-18T12:10:19.009Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -175,8 +175,8 @@
           "nameEn": "FlowM2 ()",
           "zone": "reef",
           "places": {
-            "right": 10,
-            "left": 13
+            "right": 11,
+            "left": 12
           },
           "disabled": false,
           "open": true,
@@ -190,7 +190,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 3,
+            "right": 5,
             "left": 11
           },
           "disabled": false,
@@ -225,8 +225,8 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 10,
-            "left": 16
+            "right": 8,
+            "left": 17
           },
           "disabled": false,
           "open": true,
@@ -318,7 +318,7 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 17
+            "left": 18
           },
           "disabled": false,
           "open": true,
