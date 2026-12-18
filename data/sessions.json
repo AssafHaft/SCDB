@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T12:55:22.810Z",
+  "updatedAt": "2026-12-18T13:00:33.645Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -179,7 +179,7 @@
             "left": 11
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -190,8 +190,8 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 4,
-            "left": 11
+            "right": 2,
+            "left": 10
           },
           "disabled": false,
           "open": true,
@@ -270,7 +270,7 @@
           "nameEn": "2B Or Not To Be - Barrel Fest",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 13,
             "left": 12
           },
           "disabled": false,
