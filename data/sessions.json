@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T09:30:25.619Z",
+  "updatedAt": "2026-12-19T09:35:20.745Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -107,7 +107,7 @@
           "side": "right",
           "ageGroup": "children",
           "places": {
-            "bay": 3
+            "bay": 2
           },
           "disabled": false,
           "open": false,
@@ -121,7 +121,7 @@
           "nameEn": "FlowM2 ()",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 10,
             "left": 18
           },
           "disabled": false,
@@ -136,8 +136,8 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 2,
-            "left": 1
+            "right": 1,
+            "left": 0
           },
           "disabled": false,
           "open": true,
@@ -167,8 +167,8 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 11,
-            "left": 16
+            "right": 10,
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -197,8 +197,8 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 6,
-            "left": 10
+            "right": 7,
+            "left": 8
           },
           "disabled": false,
           "open": true,
@@ -613,7 +613,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 15
+            "left": 14
           },
           "disabled": false,
           "open": true,
