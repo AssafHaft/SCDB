@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T08:55:17.651Z",
+  "updatedAt": "2026-12-19T09:00:29.883Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -78,7 +78,7 @@
             "left": 5
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -121,7 +121,7 @@
           "nameEn": "FlowM2 ()",
           "zone": "reef",
           "places": {
-            "right": 11,
+            "right": 9,
             "left": 17
           },
           "disabled": false,
@@ -137,7 +137,7 @@
           "zone": "reef",
           "places": {
             "right": 3,
-            "left": 4
+            "left": 2
           },
           "disabled": false,
           "open": true,
