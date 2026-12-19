@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T15:55:21.411Z",
+  "updatedAt": "2026-12-19T16:00:29.507Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -231,7 +231,7 @@
             "left": 15
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -337,7 +337,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 14
           },
           "disabled": false,
@@ -567,7 +567,7 @@
           "nameEn": "Beginners Plus (M1) & wetsuit",
           "zone": "reef",
           "places": {
-            "right": 19,
+            "right": 18,
             "left": 16
           },
           "disabled": false,
