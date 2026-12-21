@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T11:10:25.445Z",
+  "updatedAt": "2026-12-21T11:15:25.598Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -119,8 +119,8 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 6,
-            "left": 8
+            "right": 5,
+            "left": 7
           },
           "disabled": false,
           "open": true,
@@ -289,7 +289,7 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 10,
+            "right": 11,
             "left": 11
           },
           "disabled": false,
@@ -380,7 +380,7 @@
           "zone": "reef",
           "places": {
             "right": 10,
-            "left": 12
+            "left": 11
           },
           "disabled": false,
           "open": true,
