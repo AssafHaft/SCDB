@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T12:40:42.341Z",
+  "updatedAt": "2026-12-22T12:45:21.807Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -179,7 +179,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 9,
             "left": 12
           },
           "disabled": false,
@@ -379,7 +379,7 @@
           "nameEn": "Improvers (M2) including free wetsuit & softboard",
           "zone": "reef",
           "places": {
-            "right": 20,
+            "right": 0,
             "left": 14
           },
           "sideNames": {
@@ -581,7 +581,7 @@
           "zone": "reef",
           "places": {
             "right": 14,
-            "left": 15
+            "left": 0
           },
           "sideNames": {
             "right": "Expert (T2 Only)",
@@ -604,7 +604,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 15
+            "left": 0
           },
           "sideNames": {
             "right": "Expert (T2 Only)",
@@ -627,7 +627,7 @@
           "zone": "reef",
           "places": {
             "right": 14,
-            "left": 15
+            "left": 0
           },
           "sideNames": {
             "right": "Expert (T2 Only)",
