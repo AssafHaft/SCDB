@@ -7,10 +7,11 @@
  *    sessions, exit non-zero WITHOUT touching the existing sessions.json.
  *    The dashboard then keeps showing the last good data, and the failed
  *    Actions run is the alarm bell.
- *  - Session names are passed through as the club publishes them — both
- *    `name` (Hebrew site) and `en_name` (English site) — and the dashboard
- *    picks per language exactly as the club's site does. Never rewrite them
- *    here: any local renaming is a guaranteed mismatch with the website.
+ *  - Session names are the club's own. Never rename or "tidy" one here: any
+ *    local rewording is a guaranteed mismatch with the website. Only two
+ *    things are cut, because the dashboard shows them separately: the
+ *    leading level ("L5 - ") and the free-gear note (exported as `gear`).
+ *    For which name English gets, see englishName().
  *
  * Data source (rewritten 2026-08-17):
  *   The club replaced the server-rendered booking page with a React app, so
@@ -24,7 +25,7 @@
  *   One `scheduler` entry per side of a slot. Each entry mirrors its own
  *   side's numbers into BOTH the left_* and right_* fields, so always read
  *   the pair named by `area_number`. Fields we rely on:
- *     scheduler_id, date, startTime, endTime, name, en_name, wave,
+ *     scheduler_id, date, startTime, endTime, name, en_name, template, wave,
  *     wave_level, area ("reef"|"bay"), area_number ("left"|"right"),
  *     left/right_max_users, left/right_count_users, left/right_age_group,
  *     type, disabled.
@@ -58,11 +59,12 @@ const CLUB_TZ = "Asia/Jerusalem";
 // means the parse went wrong.
 const MIN_PLAUSIBLE_SESSIONS = 20;
 
-// Booking extras stripped from names on the TV (e.g. "includes free softboard")
-// — an add-on note, not part of the session's name. Both spellings, since we
-// export both the Hebrew `name` and the English `en_name`. The club also
-// writes "…סופט וחליפה ללא עלות" (softboard *and wetsuit*); same note.
-const STRIP_RE = /\s*-?\s*(?:כולל גלשן סופט(?: וחליפה)? ללא עלות|including free softboard)/i;
+// The free-gear note the club writes into a name: "… - כולל גלשן סופט וחליפה
+// ללא עלות", "… including free wetsuit & softboard", "… - Softboard & wetsuit
+// included." It's an add-on, not the name, so it's cut from the name and
+// exported as `gear` for the dashboard to word itself.
+const GEAR_RE = /\s*[-–]?\s*(?:כולל (?:גלשן|חליפ).*?ללא עלות|including free (?:softboard|wetsuit).*|(?:softboard|wetsuit)[^()]* included)\.?/i;
+const HEBREW_RE = /[\u05D0-\u05EA]/;
 
 // Sessions that share a reef slot with the regular program (private training,
 // special activities). They sort after regular sessions so the dashboard's
@@ -174,15 +176,47 @@ const num = (v) => {
   return Number.isFinite(n) ? n : 0;
 };
 
+// The feed writes flags both ways: `disabled` is 0 on an open slot but the
+// boolean `true` on one the club closed, which parseInt() turns into "open".
+const flag = (v) => v === true || v === "true" || num(v) > 0;
+
 const hhmm = (t) => String(t || "").slice(0, 5);
 
 function normalizeName(raw) {
   let name = String(raw || "").replace(/\s+/g, " ").trim();
-  name = name.replace(STRIP_RE, "");
+  name = name.replace(GEAR_RE, "");
   // Drop the leading level prefix ("L4 – ", "L5- ", "L7 - ") — the badge
   // already shows it.
   name = name.replace(/^L\d+\s*[-–]?\s*/, "");
   return name.replace(/\s+/g, " ").trim();
+}
+
+// What the note above says is included. Read from `name`, the field the club
+// keeps current — the two sites' notes don't always agree on the wetsuit.
+function includedGear(raw) {
+  const note = (String(raw || "").match(GEAR_RE) || [""])[0];
+  return [/סופט|softboard/i.test(note) && "softboard", /חליפה|wetsuit/i.test(note) && "wetsuit"]
+    .filter(Boolean);
+}
+
+/* The name to show in English.
+ *
+ * The club's sites use `en_name` for this, but it is often a leftover: when
+ * staff rename a slot they change `name` and forget the English one, so the
+ * English site still says "New Advanced Carves" for a session now called
+ * "Advanced", or "Expert" for a competition. The TV shows both languages a
+ * minute apart, where that reads as two different sessions. So:
+ *  - a name that isn't in Hebrew is already English: use it for both;
+ *  - a Hebrew name gets `en_name`, unless the slot was renamed from its
+ *    template and `en_name` still describes the template. No English beats
+ *    wrong English, so that one stays in Hebrew. */
+function englishName(e, name, templateEn) {
+  if (!HEBREW_RE.test(name)) return name;
+  const en = normalizeName(e.en_name);
+  const template = normalizeName(e.template);
+  const leftover = template && template !== name &&
+    (en === template || en === templateEn.get(template));
+  return leftover ? name : en || name;
 }
 
 /* --------------------------------------------------------------------------
@@ -194,12 +228,19 @@ function extractSessions(payload) {
   const now = israelWallClock();
   const raw = [];
 
+  // Template name → its English name, learned from the slots nobody renamed.
+  const templateEn = new Map();
+  for (const e of scheduler) {
+    const name = normalizeName(e.name);
+    if (name && name === normalizeName(e.template)) templateEn.set(name, normalizeName(e.en_name));
+  }
+
   for (const e of scheduler) {
     const side = String(e.area_number || "").trim();
     if (!e.date || !e.startTime || (side !== "left" && side !== "right")) continue;
 
     const zone = String(e.area || "").includes("bay") ? "bay" : "reef";
-    const disabled = e.disabled === true || num(e.disabled) > 0; // closed slots say `true`, which num() reads as 0
+    const disabled = flag(e.disabled);
 
     // Remaining places for this record's own side. Entries mirror their side's
     // numbers into both field pairs, so read the pair `area_number` names.
@@ -212,28 +253,28 @@ function extractSessions(payload) {
     const level = zone === "bay"
       ? "L0"
       : (e.wave ? String(e.wave).split("-")[0].trim() : "") || `L${num(e.wave_level) || "?"}`;
+    // "L7 - Pro" → "Pro": what the club calls the level.
+    const levelName = zone === "bay" ? "" : String(e.wave || "").split("-").slice(1).join("-").trim();
 
     // The site closes booking once the slot is under a minute away.
     const timePassed = now >= slotWallClock(e.date, hhmm(e.startTime)) - 60_000;
-    // Both names, so the dashboard can apply the club site's own rule per
-    // language (sessions.js: `lang==="en" && e.en_name ? e.en_name : e.name`).
-    // `name` is the field the club keeps current; `en_name` often lags a
-    // rename or is a leftover template default, so it must never stand in
-    // for the Hebrew name.
     const name = normalizeName(e.name);
-    const nameEn = normalizeName(e.en_name);
+    const nameEn = englishName(e, name, templateEn);
 
     raw.push({
       date: String(e.date).slice(0, 10),
       start: hhmm(e.startTime),
       end: hhmm(e.endTime),
       level,
+      levelName,
       name,
       nameEn,
+      gear: includedGear(e.name),
       zone,
       side,
       ageGroup: (side === "left" ? e.left_age_group : e.right_age_group) || "all",
       places,
+      capacity: max,
       // `disabled` = the club pulled this slot (cancelled/blocked). Exported
       // separately from `open` because the two mean different things to a
       // customer — "cancelled" vs "sold out" vs "too late to book" — and the
@@ -261,16 +302,17 @@ function mergeSides(raw) {
       merged.push({
         date: r.date, start: r.start, end: r.end, level: r.level,
         name: r.name, nameEn: r.nameEn, zone: "bay", side: r.side,
-        ageGroup: r.ageGroup, places: { bay: r.places }, disabled: r.disabled,
-        open: r.open, special: r.special,
+        ageGroup: r.ageGroup, places: { bay: r.places }, capacity: { bay: r.capacity },
+        disabled: r.disabled, open: r.open, special: r.special,
       });
       continue;
     }
     const key = [r.date, r.start, r.end, r.level, r.special].join("|");
     if (!reefGroups.has(key)) {
       reefGroups.set(key, {
-        date: r.date, start: r.start, end: r.end, level: r.level,
-        name: r.name, nameEn: r.nameEn, zone: "reef", places: {},
+        date: r.date, start: r.start, end: r.end, level: r.level, levelName: r.levelName,
+        name: r.name, nameEn: r.nameEn, zone: "reef", places: {}, capacity: {},
+        gear: {}, disabledSides: [],
         // Parallel maps rather than {name, nameEn} objects: `sideNames` stays
         // plain strings so a TV still running older JS (they only reload by
         // hand, but re-read this file every minute) keeps rendering it.
@@ -281,6 +323,9 @@ function mergeSides(raw) {
     }
     const g = reefGroups.get(key);
     if (r.places !== null) g.places[r.side] = r.places;
+    g.capacity[r.side] = r.capacity;
+    g.gear[r.side] = r.gear;
+    if (r.disabled) g.disabledSides.push(r.side);
     g.sideNames[r.side] = r.name;
     g.sideNamesEn[r.side] = r.nameEn;
     g.open = g.open || r.open;
@@ -291,6 +336,8 @@ function mergeSides(raw) {
   // Tidy: drop the side maps when both sides run the same program; otherwise
   // the slot's headline name is the right side's.
   for (const s of merged) {
+    if (s.disabledSides && !s.disabledSides.length) delete s.disabledSides;
+    if (s.gear && !Object.values(s.gear).some((g) => g.length)) delete s.gear;
     if (s.sideNames) {
       const sides = Object.keys(s.sideNames);
       if (new Set(sides.map((k) => `${s.sideNames[k]}|${s.sideNamesEn[k]}`)).size <= 1) {

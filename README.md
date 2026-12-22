@@ -1,50 +1,74 @@
 # SRF Club TV Dashboard
 
-A wall-mounted TV dashboard for the surf club: the next session and its
-remaining spots, what's currently in the water, Reef Left / Reef Right / Bay
-status, upcoming park events, clock and weather. One static page, no backend,
-no login — hosted free on GitHub Pages.
+A wall-mounted TV dashboard for the surf club: the next session and how many
+spots are left on each side, what's in the water now, everything else that
+still has room, upcoming park events, clock and weather. One static page, no
+backend, no login — hosted free on GitHub Pages.
+
+## Two designs, for now
+
+The new design is on trial, so both are online and read the same `data/`:
+
+- **`/`** — the original design (`index.html`, `css/`, `js/`, `assets/`).
+- **`/new/`** — the new design (the same files, inside `new/`).
+
+To try the new one, open `/new/` on the TV; to go back, open the main address.
+**Everything below describes the new design**: read `js/config.js` as
+`new/js/config.js`, `css/style.css` as `new/css/style.css`, and so on. While
+both are online, the scripts must keep every field the original design reads
+from `data/`: add fields, don't rename or remove them.
+
+When the trial ends: if the new design stays, move the original into `old/`
+and `new/` to the root; if not, delete `new/`. A page inside a folder reads
+its data from `../data/` (`sessionsUrl` / `eventsUrl` in its `js/config.js`).
 
 ## What it's for
 
 **The dashboard exists to fill the next session, not to report the present.**
 
-A session already in the water is status — nobody walking past can act on it.
-The next session is the only thing still influenceable: seeing that it starts
-soon and has spots left is what turns a passer-by into a last-minute sign-up.
-So the layout is deliberately lopsided:
+It hangs behind the reception desk and is read from across the room, in a few
+seconds, by someone who has never seen it before. A session already in the
+water is status — nobody walking past can act on it. The next session is the
+only thing still influenceable: seeing that it starts soon and has spots left
+is what turns a passer-by into a last-minute sign-up. So the layout is
+deliberately lopsided:
 
-- **The next session owns the hero** — level, name, start time, a countdown
-  that turns warm inside `urgentMinutes`, and big per-side spot counts. It
-  is the tallest row on the screen, and both hero columns use
-  `justify-content: space-between` so the panel fills its height instead of
-  floating in empty teal.
-  The session name is auto-fitted by `fitHeroName()` in `js/dashboard.js`:
-  short names stay at full size and only unusually long ones step down, so
-  a program title is never ellipsised away on the wall.
-- **The current session gets one quiet line** (`#now-strip`). Visible, never
-  competing.
-- **The pool sits in one compact box** (`#pool-box`): Reef Left and Reef
-  Right side by side as they are in the water, Bay spanning underneath.
-  It's a status readout, so it takes about a third of the width.
-- **Upcoming Events** is the widest card in that row and carries thumbnails
-  (hot-linked from the club's media host) plus a line of detail. Today's
-  event is pinned in the top row; the rest of the week rolls through the
-  remaining rows on a slow crossfade — `eventsRotateSeconds` in
-  `js/config.js`. Rows only rebuild when the visible set actually changes,
-  so the carousel never re-requests images.
+- **Next session** owns the screen (`#next`): when, which level, which
+  session, whether the board and wetsuit are included, and a block per side of
+  the water that says how many spots are left out of how many ("6 out of 12").
+  The water in the block says it again without reading: it stands as high as
+  the share of spots left. When a spot is booked, the number pops and the
+  water drops.
+- **In the water now** (`#now`) is a status box: the session, how many are
+  surfing, and a surfer who rides the wave from its start time to its end.
+- **Upcoming events** (`#events`) slide past one by one
+  (`eventsRotateSeconds`). An event that's today stays pinned in first place.
+- **More open sessions** (`#ticker`) rolls along the bottom for whoever can't
+  make the next one: today's remaining sessions, then tomorrow's. Full and
+  closed sessions are left out.
+- Once a minute a wave washes over the screen and leaves it in the other
+  language.
 
-Two rules follow from this, and both are load-bearing:
+Yellow means one thing only: *look at this now*. The session starts within
+`urgentMinutes`, a side is down to its `lastSpots`, the numbers are old, or
+the weather needs a warning.
+
+Three rules are load-bearing. They're the difference between a screen staff
+trust and one they start apologising for:
 
 1. **Never assert a spot count the data can't back.** If the schedule goes
-   stale, the count line says "as of HH:MM" instead of implying it's live.
-2. **Never contradict the counts.** "Booking closed" is shown only when the
-   club actually pulled the slot (`disabled`) or the start time has genuinely
-   passed by *this page's* clock — not from the feed's `open` flag, which
-   freezes the booking cutoff at parse time and goes stale between runs.
-
-If you restructure the hero, keep those two properties. They're the
-difference between a screen staff trust and one they start apologising for.
+   stale, the note above the counts says "Correct as of HH:MM", in yellow,
+   instead of implying they're live.
+2. **Never contradict the counts.** "Booking closed" is shown only in the last
+   minute before the start, by *this page's* clock — not from the feed's
+   `open` flag, which freezes the cutoff at parse time and goes stale between
+   runs.
+3. **Never assume a slot has one session.** The two sides often run the same
+   one, but a competition or a private group can have one side while the
+   regular session runs on the other. `reefSlots()` in `js/dashboard.js`
+   returns every slot as a left and a right; read those. The headline names
+   what can still be joined, and a side that runs something else says so in
+   its own block. If both can be joined, each block names its own.
 
 ## How it works
 
@@ -99,92 +123,115 @@ while `scripts/parse-sessions.mjs` is fixed.
 
 Everything staff might need to change lives in **`js/config.js`**:
 
-- `weather.latitude/longitude` — park location for Open-Meteo. The weather
-  block shows temperature, condition and "feels like" (coastal humidity),
-  the UV level in daylight (orange from WHO "high", 6+), wind, and the next
-  sunrise/sunset. Two notes appear only when they matter: chance of rain
-  (30%+, so winter only in practice) and "Dust haze"/"אובך" when PM10 passes
-  Israel's 130 µg/m³ standard — a sharav. Air quality is a separate
-  Open-Meteo call; if it fails, the rest of the weather still shows.
-- `capacities` — set per-level session capacities (once confirmed with the
-  club) to switch the display from "4 places left" to "8 of 12 in the water".
-  Leave `null` to show the booking page's own wording.
 - `languages` / `languageIntervalSeconds` — the dashboard rotates through
   these languages (keys into `window.STRINGS`, currently `en` and `he`)
   every 60 seconds, wall-clock-timed so every TV switches in the same
-  second. Set `languages` to a single entry to stop rotating and stay on
-  one language.
-- `showSignupCta` — the "Sign up at reception" line under the spot counts.
-  Set `false` to hide it; reword it per language via `signupCta` in
-  `js/strings.js` (e.g. if sign-ups move to an app or a different desk).
-- `urgentMinutes` — how close a session must be for the countdown to switch
-  to the warm/urgent treatment. Default 20.
+  second. Set `languages` to a single entry to stay on one language.
+- `urgentMinutes` — how close a session must be for the countdown to turn
+  yellow. Default 20.
+- `lastSpots` — a side with this many spots left or fewer turns yellow.
+  Default 3.
+- `eventsRotateSeconds` — how long each event stays before the row slides on.
+- `tickerSessions` / `tickerSpeed` — how many sessions the bottom line lists,
+  and how fast it moves.
+- `weather.latitude/longitude` — park location for Open-Meteo. The weather
+  corner shows temperature, condition and "feels like" (coastal humidity),
+  wind, the next sunrise/sunset and the UV index in daylight. Warnings take
+  the place of the everyday facts when they matter: chance of rain (30%+, so
+  winter only in practice), UV from WHO "high" (6+), and "Dust haze"/"אובך"
+  when PM10 passes Israel's 130 µg/m³ standard — a sharav. Air quality is a
+  separate Open-Meteo call; if it fails, the rest still shows.
 
-Display text lives in **`js/strings.js`** — one English/Hebrew block per
-language, so adding a third language is a third block there, nothing else.
-Session names are shown exactly as the club's website shows them, using the
-site's own rule (`js/dist/sessions.js` on their site): the feed's `en_name`
-in English when it has one, otherwise `name`. The parser exports both and
-`sessionName()` in `js/dashboard.js` picks per language. Don't rename or
-"tidy" session names locally — `name` is the field the club keeps current,
-`en_name` often lags a rename, and any local rewrite is a mismatch with the
-website by definition. (The parser only drops the leading `L5 -` level
-prefix, which the badge already shows, and the "including free softboard"
-booking note.)
+Display text lives in **`js/strings.js`** — one block per language, so a third
+language is a third block there, nothing else.
 
-The whole layout mirrors with the language. Every row starts at the
-reading start (left in English, right in Hebrew): the logo, **Spots Left**,
-the "Now in the water" heading and the pool box beneath it lead; the next
-session, weather, Upcoming Events and the freshness note trail; the clock
-stays centred. Don't pin a container to one side to "keep it still" across
-the rotation: that is exactly what made the two languages look
-inconsistent.
+To try a change before it goes live, run `node scripts/dev-server.mjs` and
+open `http://localhost:8123`. Another device on the same network can open it
+at this computer's address (`http://192.168.x.x:8123`), and that includes the
+TV: the only real test of how its older browser draws the page.
 
-The only exceptions are the things that name real pool sides:
-`.pool-grid` (Reef Left | Reef Right), `.spots-boxes` (Left | Right) and the
-hero's pool map (`.hero-map`) in `css/style.css` are locked to
-`direction: ltr`, so they always match the water.
+After a change is pushed, **reload the page on the TV once**. It refreshes its
+data by itself, but not its own code. Bump the `?v=` numbers in `index.html`
+when you change a CSS or JS file, or the TV may keep the old one.
 
-The pool map is the park's own drawing as inline SVG in `index.html`. Its
-labels are HTML laid over it at percentages of the SVG viewBox (the comment
-above `.hero-map` has the formula), so they scale with the screen. Each Reef
-chip shows that side's own level and spots for the next slot. Sides can run
-different programs in the same slot, so `renderPoolMap()` looks at every
-reef record at that time, not just the one the hero names. The Bay has
-its own timetable, so its chip shows when the Bay is next in use. Keep that pin if you restructure them, or the customer-reported
-"Right/Left on the wrong side" bug comes back.
+## Session names
 
-The pool cells are laid out by `.pool-grid` (2 columns, Bay spanning both).
-`renderZone()` toggles only the `is-live` / `is-full` / `is-idle` class on
-them — it must never assign `className`, which would strip the structural
-`.pool-cell` class and drop the cell out of the grid.
+Names are the club's own. Don't rename or "tidy" one here: any local rewrite
+is a guaranteed mismatch with the website. The parser cuts only what the
+dashboard shows separately — the leading `L5 -` (the level tag) and the
+"including free softboard & wetsuit" note (exported as `gear`).
 
-Text follows the page direction everywhere. Do **not** put `dir="auto"`
-on event titles or descriptions: it lets each string pick its own direction,
-so an English title inside the Hebrew layout stays left-aligned while its
-neighbours are right-aligned, and rows look ragged after a language switch.
-`.pool-cell` is flipped explicitly for the same reason — `.pool-grid` above
-it is pinned `ltr`, and the cells would otherwise inherit that.
+The feed has two fields: `name`, which the club keeps current, and `en_name`,
+which often keeps the *previous* session's name after someone renames a slot.
+The English website shows those leftovers; the TV shows both languages a
+minute apart, where they would read as two different sessions. So
+`englishName()` in `scripts/parse-sessions.mjs` decides:
 
-The dashboard is laid out as a fixed 16:9 "stage" (`#stage` in
-`index.html`, sized by `sizeStage()` in `js/dashboard.js`), so it matches a
-16:9 wall TV pixel-for-pixel and letterboxes — rather than stretching —
-on any other screen, including this repo's own preview tooling.
+- a name with no Hebrew in it is used in both languages;
+- a Hebrew name shows its `en_name` in English, unless that is clearly a
+  leftover. Then it stays in Hebrew: no English beats the wrong English.
+
+To correct a name on the TV, correct it in the club's booking system.
+
+## Look
+
+The screen follows the SRF PARK TLV design system. The rules are written at
+the top of `css/style.css`; in short:
+
+- **Colour:** white sand and deep ocean carry everything. Sky blue is for free
+  spots and yellow for "look at this now", and neither is used for anything
+  else. Solid fields and frames, square corners, no gradients or shadows.
+- **Type:** two faces. Early Bird for numbers, times, levels and Latin names;
+  Heebo for running text and for anything containing Hebrew, which Early Bird
+  has no letters for. Names that don't fit step down in size (`fit()`), they
+  are never cut off. Nothing on the wall is smaller than 27px at 1080p.
+- **Event pictures** are framed 4:3, the format the club makes them in, so a
+  poster never loses its edges.
+- **Fonts are in `assets/fonts/`**, not loaded from Google, so a TV with a
+  poor connection can't fall back to a different look. `early-bird.woff2` is
+  trimmed to the characters used here and has evened-out line metrics; the
+  original sits lower on Linux and Android TVs than on a laptop. Early Bird is
+  a commercial font; Heebo is under the Open Font License.
+
+## Two languages, one layout
+
+The whole layout mirrors with the language: the rows are CSS grids, which
+follow the page direction on their own, so there is no separate Hebrew
+stylesheet to keep in step. Don't pin a container to one side to "keep it
+still" across the rotation: that is exactly what once made the two languages
+look inconsistent.
+
+The one exception is `.sides`, the pair of blocks for the two sides of the
+water. It is locked to `direction: ltr` so that Left Reef is always on the
+left. Keep that pin, or the customer-reported "Right/Left on the wrong side"
+bug comes back.
+
+Do **not** put `dir="auto"` on event titles: it lets each string pick its own
+direction, so an English title inside the Hebrew layout stays left-aligned
+while its neighbours are right-aligned.
+
+## Fitting the TV
+
+The dashboard is laid out as a fixed 16:9 "stage" (`#stage`, sized by
+`sizeStage()` in `js/dashboard.js`), so it matches a 16:9 TV pixel for pixel
+and letterboxes, rather than stretching, on any other screen.
 
 **Everything must fit inside that stage — nothing scrolls on a wall.** The
-zone-card row is `minmax(0, 1fr)`, not `1fr`: a bare `1fr` keeps an
-implicit `auto` minimum, so one over-tall card (the events list is the
-usual culprit) refuses to shrink and shoves the whole grid off the bottom
-of the screen. That is precisely how the cards once ended up visibly cut
-off. The cards also carry `min-height: 0` and `overflow: hidden` as a
-backstop. If you add content to a card, re-check the bottom edge at
-1920x1080 rather than trusting it to wrap.
+flexible row is `minmax(0, 1fr)`, not `1fr`: a bare `1fr` keeps an implicit
+`auto` minimum, so one over-tall box refuses to shrink and shoves the rest off
+the bottom of the screen. If you add content, check the bottom edge at
+1920x1080, in both languages.
+
+**The TV's browser is years behind a laptop's** (Chromium 66–83). It ignores
+flexbox `gap` without an error, so rows are grids, and it has no `inset`,
+`aspect-ratio`, `clamp()`, `?.` or `??`. What looks right on a laptop can
+collapse on the wall; look at the TV after every change.
 
 ## When something breaks
 
-- **Dashboard shows "Schedule last updated N min ago" in yellow** — the
-  Actions job is failing. Check the repo's Actions tab for the red run; the
-  log says why. The wall keeps showing the last good schedule meanwhile.
+- **"Correct as of HH:MM" in yellow above the spot counts** — the Actions job
+  is failing or late. Check the repo's Actions tab for the red run; the log
+  says why. The wall keeps showing the last good schedule meanwhile.
 - **Club redesigned their site** — fix `extractSessions()` in
   `scripts/parse-sessions.mjs`. It is deliberately the only file that knows
   anything about the club's data shape. The parser refuses to write implausible
@@ -194,18 +241,18 @@ backstop. If you add content to a card, re-check the bottom edge at
   payload embedded in the booking page if that route ever moves. Test a fix
   offline against a saved response or a saved page:
   `node scripts/parse-sessions.mjs --from-file payload.json`.
-- **"Upcoming Events" card empty or stale** — same idea: `extractEvents()` in
+- **"Upcoming events" empty or stale** — same idea: `extractEvents()` in
   `scripts/parse-events.mjs` is the only code that knows the events page
   markup. A broken events parse never blocks the sessions update (the
   workflow step is `continue-on-error`), and the wall keeps the last good
   event list. Note it matches the whole `.box`, not just `.event_content`,
-  because the thumbnail lives in a sibling `.event_img`.
-- **Event thumbnails missing, text still fine** — the images are hot-linked
-  from `api.srfparktlv.co.il`. If that host blocks or fails, each row drops
-  its thumbnail and runs full-width text; nothing else breaks. This is
-  deliberate: the events card is never worth failing the wall over.
-- **Weather panel empty** — Open-Meteo hiccup; it retries every 10 minutes
-  on its own.
+  because the picture lives in a sibling `.event_img`. Listings titled
+  "עמוד תשלום" (a checkout page for registered competitors) are skipped.
+- **Event pictures missing, text still fine** — the images are hot-linked
+  from `api.srfparktlv.co.il`. If that host blocks or fails, the event drops
+  its picture and the text takes the width; nothing else breaks.
+- **Weather corner empty** — Open-Meteo hiccup; it retries every 10 minutes
+  on its own. The rest of the screen doesn't wait for it.
 
 ## Notes
 

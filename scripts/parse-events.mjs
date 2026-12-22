@@ -128,11 +128,15 @@ async function main() {
   console.log(`Got ${html.length} bytes.`);
 
   const cardCount = (html.match(/event_content/g) || []).length;
-  const events = extractEvents(html);
+  const parsed = extractEvents(html);
+  // "… (עמוד תשלום תחרות בלבד!)" is a checkout page for registered
+  // competitors, published as if it were an event. The event has its own
+  // card, so on the wall this one would only be a confusing duplicate.
+  const events = parsed.filter((e) => !/עמוד תשלום/.test(e.title));
   console.log(`Extracted ${events.length} events from ${cardCount} cards.`);
 
   // Cards present but nothing parsed → the markup changed under us.
-  if (cardCount > 0 && events.length === 0) {
+  if (cardCount > 0 && parsed.length === 0) {
     console.error(
       "FAIL: event cards found but none parsed — page markup has changed. " +
         "Leaving the existing events.json untouched."

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRF Park TLV — Live</title>
+  <link rel="preload" href="assets/fonts/early-bird.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=26" />
+</head>
+<body>
+  <!-- #stage is a fixed 16:9 box (sized by js/dashboard.js off window
+       dimensions); on a 16:9 TV it fills the screen exactly, on any other
+       aspect ratio it letterboxes instead of stretching. -->
+  <div id="stage">
+
+  <!-- ======================= DASHBOARD =========================== -->
+  <div id="dashboard">
+
+    <header id="topbar">
+      <img class="logo" src="assets/logo.svg" alt="SRF Park TLV" />
+      <div class="datetime">
+        <div id="clock">--:--</div>
+        <div id="date"></div>
+      </div>
+      <div class="weather">
+        <div class="wx-icon" id="weather-icon" aria-hidden="true"></div>
+        <div id="weather-temp"></div>
+        <div class="wx-lines">
+          <div id="weather-desc"></div>
+          <div id="weather-facts"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- The lead: the next session is the only thing a passer-by can still
+         act on, so it owns the largest block. It answers, in reading order:
+         when, what level, which session, and how many spots on which side. -->
+    <section id="next">
+      <div class="next-what">
+        <div class="head">
+          <h2 id="lbl-next">Next session</h2>
+          <span class="flag" id="nx-when"></span>
+        </div>
+        <div class="next-id">
+          <div class="stamp" id="nx-level"></div>
+          <div class="next-name" id="nx-name"><span></span></div>
+        </div>
+        <div class="next-time">
+          <span id="nx-time"></span>
+          <span id="nx-gear"></span>
+        </div>
+      </div>
+      <div class="next-spots">
+        <div class="head">
+          <h2 id="lbl-spots">Spots left</h2>
+          <span id="nx-note"></span>
+        </div>
+        <!-- Pinned ltr in CSS: Left and Right are the water's sides, not
+             reading direction, so they never swap when the page mirrors. -->
+        <div class="sides">
+          <div class="side" id="nx-left"><div class="side-water"></div><div class="side-in"></div></div>
+          <div class="side" id="nx-right"><div class="side-water"></div><div class="side-in"></div></div>
+        </div>
+      </div>
+      <div class="surf" id="surf" aria-hidden="true"></div>
+    </section>
+
+    <section id="lower">
+      <!-- Status, not a call to action: what's in the water, and a board
+           riding the wave from the session's start to its end. -->
+      <div id="now">
+        <h2 id="lbl-now">In the water now</h2>
+        <div id="now-rows"></div>
+        <div id="now-facts"></div>
+        <div id="now-ride">
+          <span id="ride-start"></span>
+          <div class="ride" id="ride" aria-hidden="true"></div>
+          <span id="ride-end"></span>
+        </div>
+      </div>
+
+      <!-- Today's event stays put; the others slide past it one by one. -->
+      <div id="events">
+        <h2 id="events-title">Upcoming events</h2>
+        <div id="events-row">
+          <div id="events-pinned"></div>
+          <div id="events-view"><div id="events-track"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For whoever can't make the next session: everything else that still
+         has room, today and then tomorrow, rolling across the screen. -->
+    <section id="ticker">
+      <h2 id="lbl-more">More open sessions</h2>
+      <div id="tick-view"><div id="tick-track"></div></div>
+    </section>
+
+  </div>
+
+  <!-- The wave that washes over the screen when the language changes. -->
+  <div id="wash" aria-hidden="true"></div>
+
+  </div> <!-- #stage -->
+
+  <!-- Invisible full-screen toggle. Tapping the top-right corner of the
+       screen puts the TV's browser into full screen (and back out), so
+       staff can hide the browser chrome without a keyboard. Deliberately
+       unlabelled: it's for staff, not for customers reading the wall. -->
+  <button id="fs-toggle" type="button" aria-label="Toggle full screen"></button>
+
+  <script src="js/config.js?v=26"></script>
+  <script src="js/strings.js?v=26"></script>
+  <script src="js/dashboard.js?v=26"></script>
+</body>
+</html>
