@@ -199,7 +199,7 @@ function extractSessions(payload) {
     if (!e.date || !e.startTime || (side !== "left" && side !== "right")) continue;
 
     const zone = String(e.area || "").includes("bay") ? "bay" : "reef";
-    const disabled = !!num(e.disabled);
+    const disabled = e.disabled === true || num(e.disabled) > 0; // closed slots say `true`, which num() reads as 0
 
     // Remaining places for this record's own side. Entries mirror their side's
     // numbers into both field pairs, so read the pair `area_number` names.
