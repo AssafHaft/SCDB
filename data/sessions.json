@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:20:24.149Z",
+  "updatedAt": "2026-12-23T18:25:24.281Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -499,7 +499,7 @@
           "zone": "reef",
           "places": {
             "right": 16,
-            "left": 2
+            "left": 3
           },
           "capacity": {
             "right": 18,
@@ -683,11 +683,11 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 0,
+            "right": 2,
             "left": 11
           },
           "capacity": {
-            "right": 6,
+            "right": 8,
             "left": 20
           },
           "gear": {
@@ -752,11 +752,11 @@
           "nameEn": "Improvers (M1)",
           "zone": "reef",
           "places": {
-            "right": 2,
+            "right": 5,
             "left": 10
           },
           "capacity": {
-            "right": 10,
+            "right": 13,
             "left": 15
           },
           "gear": {
@@ -821,11 +821,11 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 10,
             "left": 13
           },
           "capacity": {
-            "right": 11,
+            "right": 13,
             "left": 18
           },
           "disabled": false,
@@ -862,13 +862,13 @@
           "side": "right",
           "ageGroup": "children",
           "places": {
-            "bay": 1
+            "bay": 0
           },
           "capacity": {
-            "bay": 3
+            "bay": 2
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -900,11 +900,11 @@
           "zone": "reef",
           "places": {
             "right": 16,
-            "left": 5
+            "left": 6
           },
           "capacity": {
             "right": 20,
-            "left": 12
+            "left": 13
           },
           "gear": {
             "right": [
