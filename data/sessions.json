@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T08:00:28.566Z",
+  "updatedAt": "2026-12-23T08:05:21.609Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -75,7 +75,7 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 7,
             "left": 9
           },
           "capacity": {
@@ -125,8 +125,8 @@
           "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 8,
-            "left": 6
+            "right": 9,
+            "left": 5
           },
           "capacity": {
             "right": 15,
@@ -205,7 +205,7 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 16,
+            "right": 17,
             "left": 15
           },
           "capacity": {
@@ -226,7 +226,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 15
+            "left": 13
           },
           "capacity": {
             "right": 18,
@@ -308,7 +308,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 14,
+            "right": 13,
             "left": 11
           },
           "capacity": {
@@ -418,7 +418,7 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 12,
             "left": 10
           },
           "capacity": {
@@ -645,7 +645,7 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 8
+            "left": 6
           },
           "capacity": {
             "right": 15,
@@ -782,7 +782,7 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 9,
             "left": 9
           },
           "capacity": {
