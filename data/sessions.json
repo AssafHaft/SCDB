@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T09:40:27.112Z",
+  "updatedAt": "2026-12-23T09:45:31.878Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -125,7 +125,7 @@
           "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 1,
+            "right": 0,
             "left": 4
           },
           "capacity": {
@@ -822,7 +822,7 @@
           "zone": "reef",
           "places": {
             "right": 8,
-            "left": 13
+            "left": 12
           },
           "capacity": {
             "right": 11,
