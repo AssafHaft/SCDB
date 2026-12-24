@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:50:23.024Z",
+  "updatedAt": "2026-12-24T08:55:19.378Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -165,8 +165,8 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 2,
-            "left": 7
+            "right": 5,
+            "left": 4
           },
           "capacity": {
             "right": 12,
@@ -233,7 +233,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 0
           },
           "capacity": {
@@ -528,8 +528,8 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 9,
-            "left": 13
+            "right": 8,
+            "left": 12
           },
           "capacity": {
             "right": 13,
