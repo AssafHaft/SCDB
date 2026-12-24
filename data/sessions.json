@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:05:24.303Z",
+  "updatedAt": "2026-12-24T09:10:36.231Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -185,7 +185,7 @@
           "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 10,
+            "right": 11,
             "left": 9
           },
           "capacity": {
@@ -441,13 +441,13 @@
           "side": "right",
           "ageGroup": "adults",
           "places": {
-            "bay": 7
+            "bay": 0
           },
           "capacity": {
-            "bay": 14
+            "bay": 7
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -459,11 +459,11 @@
           "nameEn": "Improvers (M1)",
           "zone": "reef",
           "places": {
-            "right": 6,
+            "right": 5,
             "left": 9
           },
           "capacity": {
-            "right": 13,
+            "right": 12,
             "left": 15
           },
           "gear": {
@@ -548,7 +548,7 @@
           "nameEn": "Advanced (T1 Only)",
           "zone": "reef",
           "places": {
-            "right": 0,
+            "right": 1,
             "left": 1
           },
           "capacity": {
@@ -569,13 +569,13 @@
           "side": "right",
           "ageGroup": "children",
           "places": {
-            "bay": 0
-          },
-          "capacity": {
             "bay": 2
           },
+          "capacity": {
+            "bay": 4
+          },
           "disabled": false,
-          "open": false,
+          "open": true,
           "special": false
         },
         {
