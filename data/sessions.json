@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T04:55:22.419Z",
+  "updatedAt": "2026-12-24T05:00:32.560Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -23,7 +23,7 @@
             "left": 15
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -35,7 +35,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 7,
+            "right": 8,
             "left": 8
           },
           "capacity": {
