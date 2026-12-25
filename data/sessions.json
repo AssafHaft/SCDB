@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:00:32.973Z",
+  "updatedAt": "2026-12-25T12:05:35.103Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -213,7 +213,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 2
+            "left": 3
           },
           "capacity": {
             "right": 12,
@@ -291,7 +291,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 4
+            "left": 0
           },
           "capacity": {
             "right": 20,
@@ -308,7 +308,7 @@
             ]
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -321,7 +321,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 2
+            "left": 3
           },
           "capacity": {
             "right": 18,
@@ -341,7 +341,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 4
+            "left": 3
           },
           "capacity": {
             "right": 15,
@@ -522,7 +522,7 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 10,
+            "right": 9,
             "left": 6
           },
           "capacity": {
@@ -592,7 +592,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 2,
+            "right": 1,
             "left": 11
           },
           "capacity": {
