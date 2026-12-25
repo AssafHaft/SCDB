@@ -9,8 +9,8 @@
  * TYPE. Two faces, and the split is what keeps the wall readable:
  *   Assistant   everything you READ: names, times, dates, sentences. Both
  *               languages, so a mixed name never changes face halfway.
- *   Early Bird  the park's voice: the four headings and the number of spots
- *               left. Short, big, and nothing else. Not the level: its "L6"
+ *   Early Bird  the park's voice: the four headings, the number of spots
+ *               left and the water's temperature. Short, big, and nothing else. Not the level: its "L6"
  *               reads as "LG". It has no Hebrew letters, so Hebrew headings
  *               are in Assistant.
  * Fonts are served from this repo, so a TV with a poor connection can't
@@ -250,7 +250,7 @@ html[dir="rtl"] span.la { text-align: right; }
   justify-self: end;
   display: grid;
   grid-auto-flow: column;
-  gap: calc(var(--uw) * 1);
+  gap: calc(var(--uw) * 0.8);
   align-items: center;
 }
 #weather-temp { font-size: var(--t-5); font-weight: 700; line-height: 1; }
@@ -269,11 +269,43 @@ html[dir="rtl"] span.la { text-align: right; }
   align-items: center;
   gap: calc(var(--uw) * 1.2);
 }
+/* The pool's temperature: a small card of the pool's own water, the same as
+   in "In the water now", with a thermometer and the number standing in it.
+   Always ltr, thermometer first. */
+#water {
+  position: relative;
+  z-index: 0;            /* with overflow, so old browsers clip the water too */
+  overflow: hidden;
+  direction: ltr;
+  width: calc(var(--uh) * 13.4);
+  height: calc(var(--uh) * 8.2);
+  border-radius: var(--r-2);
+  background: var(--shell);
+  margin-left: calc(var(--uw) * 0.5);   /* not margin-inline-start: that follows its own ltr */
+}
+html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
+#water:empty { display: none; }
+#water i { position: absolute; z-index: -1; left: 0; top: calc(var(--uh) * 3.3); color: var(--sky); }
+#water .front { z-index: 1; top: calc(var(--uh) * 4.5); opacity: 0.2; }   /* over the number's feet */
+#water .wave { animation-duration: 15s; }
+#water .front .wave { animation-duration: 21s; }
+#water b {
+  display: block;
+  padding: calc(var(--uh) * 1.05) calc(var(--uh) * 0.6) 0 calc(var(--uh) * 3.5);
+  font-family: var(--display);
+  font-size: calc(var(--uh) * 5.9);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.thermo { position: absolute; z-index: 2; left: calc(var(--uh) * 1.25); top: calc(var(--uh) * 1); width: calc(var(--uh) * 2.17); height: calc(var(--uh) * 6.2); fill: none; }
+.thermo .glass { fill: var(--shell); stroke: var(--ocean); stroke-width: 3.6; }
 /* a condition worth changing plans for: high UV, rain, dust */
 .wx-warn { background: var(--sun); color: var(--ocean); font-weight: 700; padding: 0 0.5em; border-radius: 0.35em; }
 
 /* Weather icon: inline SVG (old TV browsers can't be trusted with emoji) */
-.wx-icon { width: calc(var(--uh) * 9); height: calc(var(--uh) * 9); }
+.wx-icon { width: calc(var(--uh) * 8); height: calc(var(--uh) * 8); }
 .wx-icon svg { display: block; width: 100%; height: 100%; }
 .wx-sm { width: 1.35em; height: 1.35em; vertical-align: -0.34em; overflow: visible; }
 .i-sun { fill: var(--sun-deep); }

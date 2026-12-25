@@ -587,6 +587,38 @@
   // straight past it; ordinary days sit far below.
   const DUST_PM10 = 130;
 
+  // The pool's temperature, from the park's own site (scripts/parse-events.mjs).
+  // No label: a thermometer standing in water says it in both languages. Its
+  // colour and level follow the number, from the coldest the pool gets (12°,
+  // blue) to the hottest (30°, red).
+  // It changes slowly, but a reading from yesterday is not "now": past this
+  // many hours the tile goes rather than show an old number.
+  const WATER_MAX_HOURS = 6;
+  const HEAT = [[12, 38, 104, 201], [16, 46, 146, 204], [19, 74, 178, 170],
+    [22, 232, 184, 74], [26, 224, 122, 52], [30, 206, 48, 38]];
+  function heat(t) {
+    const c = Math.min(Math.max(t, 12), 30);
+    const i = HEAT.findIndex((s, k) => k > 0 && c <= s[0]);
+    const a = HEAT[i - 1], b = HEAT[i], f = (c - a[0]) / (b[0] - a[0]);
+    return {
+      color: `rgb(${[1, 2, 3].map((k) => Math.round(a[k] + (b[k] - a[k]) * f)).join(",")})`,
+      top: (48 - ((c - 12) / 18) * 34).toFixed(1),   // where the column ends, in the drawing below
+    };
+  }
+  function renderWater(now) {
+    const w = eventsData && eventsData.water;
+    const fresh = w && typeof w.temp === "number" &&
+      now - new Date(eventsData.updatedAt) < WATER_MAX_HOURS * 3600000;
+    if (!fresh) return setHTML($("water"), "");
+    const h = heat(w.temp);
+    setHTML($("water"), `<i>${waveSVG(4, 13, 1.3, 6)}</i>` +
+      '<svg class="thermo" viewBox="0 0 30 86">' +
+      '<path class="glass" d="M15 3a8.500 8.500 0 0 0-8.500 8.500V52a13.500 13.500 0 1 0 17 0V11.500A8.500 8.500 0 0 0 15 3Z"/>' +
+      `<path d="M15 ${h.top}V64" stroke="${h.color}" stroke-width="8.500" stroke-linecap="round"/>` +
+      `<circle cx="15" cy="64" r="9.500" fill="${h.color}"/></svg>` +
+      `<b>${Math.round(w.temp)}°</b><i class="front">${waveSVG(4, 16, 1.1, 5)}</i>`);
+  }
+
   // Worded at render time (not fetch time) so it follows the language.
   // Rain, dust and strong sun show only when they matter.
   function renderWeather(now) {
@@ -596,20 +628,35 @@
     const uv = Math.round(w.uv);
     const sun = [w.sunrise[0], w.sunset[0], w.sunrise[1]].find((t) => t > now);
     setText($("weather-temp"), `${Math.round(w.temp)}°`);
-    setText($("weather-desc"),
-      [T.wmo[w.code], T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", "));
-    const warnings = [
+    const others = [
       w.rain >= 30 && warn(T.rainChance(w.rain)),
       w.pm10 >= DUST_PM10 && warn(T.dust),
-      uv >= 6 && warn(T.uv(uv, T.uvLevels[uv < 8 ? 2 : uv < 11 ? 3 : 4])), // WHO: 6+ is "high"
     ].filter(Boolean);
-    // Room for three facts, or two warnings; the everyday ones give way.
-    setHTML($("weather-facts"), [
+    // The sun's strength is spelled out only when it has the line to itself.
+    const uvWarn = uv < 6 ? [] : [warn(others.length ? `UV ${uv}` // WHO: 6+ is "high"
+      : T.uv(uv, T.uvLevels[uv < 8 ? 2 : uv < 11 ? 3 : 4]))];
+    // Warnings, when there are any, take the place of the everyday facts.
+    const warnings = others.concat(uvWarn);
+    const facts = (warnings.length ? warnings : [
       `<span>${WIND_ICON} ${Math.round(w.wind)} ${T.kmh}</span>`,
       sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
-      uv >= 3 && uv < 6 && `<span>UV ${uv}</span>`,
-    ].filter(Boolean).slice(0, warnings.length > 1 ? 0 : 3 - warnings.length)
-      .concat(warnings).join(""));
+    ].filter(Boolean)).slice(0, 2);
+
+    // This corner shares its row with the date, and both change length. When
+    // they would touch, "feels like" gives way first, then the second fact.
+    const line = $("weather-desc"), date = $("date"), desc = T.wmo[w.code] || "";
+    const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
+    const key = [full, facts.join(""), date.textContent, $("water").textContent, uh, fontsReady].join("|");
+    if (line._fit === key) return;
+    line._fit = key;
+    const tight = () => {
+      const a = line.parentNode.parentNode.getBoundingClientRect(), b = date.getBoundingClientRect();
+      return Math.max(a.left - b.right, b.left - a.right) < 1.4 * uh;
+    };
+    setText(line, full);
+    setHTML($("weather-facts"), facts.join(""));
+    if (tight()) setText(line, desc);
+    if (tight()) setHTML($("weather-facts"), facts[0]);
   }
 
   // ---- everything, once a second -------------------------------------------
@@ -636,6 +683,7 @@
       now
     );
     renderEvents(now);
+    renderWater(now);
     renderWeather(now);
   }
 
