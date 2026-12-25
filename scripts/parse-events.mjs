@@ -20,6 +20,11 @@
  *     <div class="event_price">…</div>
  *     <div class="event_link"><a href="/eventer/…/">…</a>
  *
+ * The same page carries the site's top bar, and with it the pool's water
+ * temperature, which goes into events.json as `water` (verified 2026-12-25):
+ *   <div class="temp_txt_d">14 <span>C°</span></div> … <div class="temp_txt">במים</div>
+ * The bar shows the air first ("בחוץ"), so the label decides, not the order.
+ *
  * Runs on Node 18+ with no dependencies.
  * Test offline against a saved page:  node scripts/parse-events.mjs --from-file page.html
  * ------------------------------------------------------------------------- */
@@ -57,7 +62,7 @@ const clean = (s) => s.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
 /* --------------------------------------------------------------------------
  * extractEvents(html) → sorted event list.
- * The one function that knows the events page markup.
+ * The one function that knows the event cards' markup.
  * ------------------------------------------------------------------------ */
 function extractEvents(html) {
   // Match the whole `.box`, not just `.event_content`, because the card's
@@ -113,6 +118,24 @@ function extractEvents(html) {
   );
 }
 
+/* --------------------------------------------------------------------------
+ * extractWater(html) → °C, or null when the page doesn't say.
+ * Never throws and never guesses: without a believable number the dashboard
+ * leaves the water temperature out, and the events are not affected.
+ * ------------------------------------------------------------------------ */
+function extractWater(html) {
+  // One block at a time, so a value can never pair with the other's label.
+  for (const block of html.split('<div class="temp">').slice(1)) {
+    const value = block.match(/class="temp_txt_d">([\s\S]*?)<\/div>/);
+    const label = block.match(/class="temp_txt">([\s\S]*?)<\/div>/);
+    if (!value || !label || !/במים|water/i.test(clean(label[1]))) continue;
+    const m = clean(value[1]).match(/^\d{1,2}(\.\d+)?/);
+    const temp = m ? Number(m[0]) : NaN;
+    return temp >= 5 && temp <= 40 ? temp : null;
+  }
+  return null;
+}
+
 // ---------------------------------------------------------------------------
 async function main() {
   const fileArg = process.argv.indexOf("--from-file");
@@ -135,6 +158,10 @@ async function main() {
   const events = parsed.filter((e) => !/עמוד תשלום/.test(e.title));
   console.log(`Extracted ${events.length} events from ${cardCount} cards.`);
 
+  const temp = extractWater(html);
+  if (temp === null) console.warn("WARN: no water temperature on the page; leaving it out.");
+  else console.log(`Water temperature: ${temp}°.`);
+
   // Cards present but nothing parsed → the markup changed under us.
   if (cardCount > 0 && parsed.length === 0) {
     console.error(
@@ -152,6 +179,7 @@ async function main() {
     updatedAt: new Date().toISOString(),
     source: SOURCE_URL,
     parserOk: true,
+    water: temp === null ? null : { temp },
     events,
   };
 

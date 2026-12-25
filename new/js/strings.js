@@ -47,6 +47,7 @@ window.STRINGS = {
     uvLevels: ["low", "moderate", "high", "very high", "extreme"],
     rainChance: (p) => `Rain ${p}%`,
     dust: "Dust haze",
+    water: "Water",
 
     dur: (mins) => {
       if (mins < 60) return `${mins} min`;
@@ -104,6 +105,7 @@ window.STRINGS = {
     uvLevels: ["נמוך", "בינוני", "גבוה", "גבוה מאוד", "קיצוני"],
     rainChance: (p) => `גשם ${p}%`,
     dust: "אובך",
+    water: "מים",
 
     dur: (mins) => {
       if (mins < 60) return `${mins} דק׳`;

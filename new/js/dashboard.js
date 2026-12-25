@@ -587,6 +587,18 @@
   // straight past it; ordinary days sit far below.
   const DUST_PM10 = 130;
 
+  // The pool's temperature, from the park's own site (scripts/parse-events.mjs).
+  // It changes slowly, but a reading from yesterday is not "now": past this
+  // many hours the tile goes rather than show an old number.
+  const WATER_MAX_HOURS = 6;
+  function renderWater(now) {
+    const w = eventsData && eventsData.water;
+    const fresh = w && typeof w.temp === "number" &&
+      now - new Date(eventsData.updatedAt) < WATER_MAX_HOURS * 3600000;
+    setHTML($("water"), fresh
+      ? `<b>${iso(Math.round(w.temp) + "°")}</b><span>${WAVE_ICON}${esc(T.water)}</span>` : "");
+  }
+
   // Worded at render time (not fetch time) so it follows the language.
   // Rain, dust and strong sun show only when they matter.
   function renderWeather(now) {
@@ -596,20 +608,24 @@
     const uv = Math.round(w.uv);
     const sun = [w.sunrise[0], w.sunset[0], w.sunrise[1]].find((t) => t > now);
     setText($("weather-temp"), `${Math.round(w.temp)}°`);
-    setText($("weather-desc"),
-      [T.wmo[w.code], T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", "));
-    const warnings = [
+    // The corner has room for 30 characters; "feels like" gives way first.
+    const desc = T.wmo[w.code] || "";
+    const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
+    setText($("weather-desc"), full.length > 30 ? desc : full);
+    const others = [
       w.rain >= 30 && warn(T.rainChance(w.rain)),
       w.pm10 >= DUST_PM10 && warn(T.dust),
-      uv >= 6 && warn(T.uv(uv, T.uvLevels[uv < 8 ? 2 : uv < 11 ? 3 : 4])), // WHO: 6+ is "high"
     ].filter(Boolean);
-    // Room for three facts, or two warnings; the everyday ones give way.
-    setHTML($("weather-facts"), [
+    // The sun's strength is spelled out only when it has the line to itself.
+    const uvWarn = uv < 6 ? [] : [warn(others.length ? `UV ${uv}` // WHO: 6+ is "high"
+      : T.uv(uv, T.uvLevels[uv < 8 ? 2 : uv < 11 ? 3 : 4]))];
+    // Room for two things beside the water tile. Warnings, when there are
+    // any, take the place of the everyday facts.
+    const warnings = others.concat(uvWarn);
+    setHTML($("weather-facts"), (warnings.length ? warnings : [
       `<span>${WIND_ICON} ${Math.round(w.wind)} ${T.kmh}</span>`,
       sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
-      uv >= 3 && uv < 6 && `<span>UV ${uv}</span>`,
-    ].filter(Boolean).slice(0, warnings.length > 1 ? 0 : 3 - warnings.length)
-      .concat(warnings).join(""));
+    ].filter(Boolean)).slice(0, 2).join(""));
   }
 
   // ---- everything, once a second -------------------------------------------
@@ -637,6 +653,7 @@
     );
     renderEvents(now);
     renderWeather(now);
+    renderWater(now);
   }
 
   // ---- data fetching -------------------------------------------------------
@@ -704,6 +721,8 @@
   // Small inline symbols for the wind and sun lines (24x24, sized in em).
   const WIND_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
     'd="M2 9H13A3 3 0 1 0 10 6M2 13H18A3 3 0 1 1 15 16M2 17H9"/></svg>';
+  const WAVE_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
+    'd="M2 10c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0M2 17c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0"/></svg>';
   // Half a sun on the horizon.
   const HORIZON_ICON = '<svg class="wx-sm" viewBox="0 0 24 24">' +
     '<path class="i-sun" d="M7.5 16A4.5 4.5 0 0 1 16.5 16Z"/>' +

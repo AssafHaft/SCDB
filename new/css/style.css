@@ -250,7 +250,7 @@ html[dir="rtl"] span.la { text-align: right; }
   justify-self: end;
   display: grid;
   grid-auto-flow: column;
-  gap: calc(var(--uw) * 1);
+  gap: calc(var(--uw) * 0.8);
   align-items: center;
 }
 #weather-temp { font-size: var(--t-5); font-weight: 700; line-height: 1; }
@@ -269,11 +269,27 @@ html[dir="rtl"] span.la { text-align: right; }
   align-items: center;
   gap: calc(var(--uw) * 1.2);
 }
+/* the pool's temperature: a tile of water, so it can't be taken for the air's */
+#water {
+  display: grid;
+  justify-items: center;
+  gap: calc(var(--uh) * 0.5);
+  background: var(--sky);
+  border-radius: var(--r-2);
+  padding: calc(var(--uh) * 1) calc(var(--uw) * 1);
+  -webkit-margin-start: calc(var(--uw) * 0.5);
+  margin-inline-start: calc(var(--uw) * 0.5);
+}
+#water:empty { display: none; }
+#water b { font-size: calc(var(--uh) * 4.8); font-weight: 700; line-height: 0.9; }
+#water span { font-size: var(--t-1); font-weight: 700; line-height: 1; white-space: nowrap; }
+#water svg { -webkit-margin-end: 0.25em; margin-inline-end: 0.25em; }
+#water .i-wind { stroke: var(--ocean); stroke-width: 2.4; }
 /* a condition worth changing plans for: high UV, rain, dust */
 .wx-warn { background: var(--sun); color: var(--ocean); font-weight: 700; padding: 0 0.5em; border-radius: 0.35em; }
 
 /* Weather icon: inline SVG (old TV browsers can't be trusted with emoji) */
-.wx-icon { width: calc(var(--uh) * 9); height: calc(var(--uh) * 9); }
+.wx-icon { width: calc(var(--uh) * 8); height: calc(var(--uh) * 8); }
 .wx-icon svg { display: block; width: 100%; height: 100%; }
 .wx-sm { width: 1.35em; height: 1.35em; vertical-align: -0.34em; overflow: visible; }
 .i-sun { fill: var(--sun-deep); }
