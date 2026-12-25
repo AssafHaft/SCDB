@@ -29,6 +29,7 @@ window.STRINGS = {
     closed: "Closed",
     noSession: "No session",
     outOf: "out of", // "6 out of 12"
+    spotsN: (n) => (n === 1 ? "1 spot left" : `${n} spots left`),
     gear: (board, suit) =>
       board && suit ? "Softboard & wetsuit included" : board ? "Softboard included" : "Wetsuit included",
 
@@ -85,6 +86,7 @@ window.STRINGS = {
     closed: "סגור",
     noSession: "אין סשן",
     outOf: "מתוך",
+    spotsN: (n) => (n === 1 ? "נשאר מקום אחד" : `נשארו ${n} מקומות`),
     gear: (board, suit) =>
       board && suit ? "כולל גלשן סופט וחליפה" : board ? "כולל גלשן סופט" : "כולל חליפה",
 

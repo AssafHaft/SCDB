@@ -372,6 +372,38 @@
     setText(note, stale || (tooLate ? T.bookingClosed : ""));
   }
 
+  // ---- the next beginner lesson in the Bay ---------------------------------
+  // The first start time, today or tomorrow, with a lesson that has room.
+  // Lessons that start together ("… in the Bay - ages 7-10" and "… - ages
+  // 11-16") share the line: the common part once, then each with its spots.
+  function renderBay(now, stale) {
+    const open = (date, from) => bayLessons(sessionsFor(date))
+      .filter((s) => !s.closed && s.free > 0 && toMin(s.start) > from);
+    let list = open(todayStr(now), nowMin(now));
+    const tomorrow = !list.length;
+    if (tomorrow) list = open(todayStr(nextDay(now)), -1);
+    list = list.filter((s) => s.start === list[0].start);
+
+    const split = (s) => {
+      const name = sessionName(s), i = name.indexOf(" - ");
+      return i === -1 ? [name, ""] : [name.slice(0, i), name.slice(i + 3)];
+    };
+    let last = "";
+    const lessons = list.map((s) => {
+      const [what, who] = split(s);
+      const head = what === last ? "" : words(what);
+      last = what;
+      // Old numbers are not worth repeating here; the panel above says so.
+      return head + `<span class="bay-who">${who ? words(who) : ""}` +
+        `${stale ? "" : `<b>${esc(T.spotsN(s.free))}</b>`}</span>`;
+    }).join("");
+    setHTML($("bay"), list.length
+      ? `<span class="lv">${words(T.bay)}</span>` +
+        `<b>${tomorrow ? esc(T.tomorrow) + " " : ""}${iso(list[0].start)}</b>${lessons}`
+      : "");
+    setClass($("dashboard"), list.length ? "has-bay" : "");
+  }
+
   // ---- in the water now ----------------------------------------------------
   // Two Bay lessons often run together, as "… in the Bay - ages 7-10" and
   // "… in the Bay - ages 11-16". Say the shared part once: "… in the Bay -
@@ -597,6 +629,7 @@
       ? T.asOf(iso(hm(new Date(data.updatedAt)))) : "";
 
     renderNext(next, now, stale);
+    renderBay(now, stale);
     renderNow(
       reefSlots(today).find((s) => isRunning(s, now)) || null,
       bayLessons(today).filter((s) => isRunning(s, now)),
