@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T13:15:23.005Z",
+  "updatedAt": "2026-12-25T13:20:25.113Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -341,14 +341,14 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 1
+            "left": 0
           },
           "capacity": {
             "right": 15,
             "left": 15
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         }
       ]
@@ -445,7 +445,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 14
+            "left": 13
           },
           "capacity": {
             "right": 18,
@@ -523,7 +523,7 @@
           "zone": "reef",
           "places": {
             "right": 8,
-            "left": 6
+            "left": 5
           },
           "capacity": {
             "right": 20,
