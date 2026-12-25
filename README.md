@@ -143,12 +143,15 @@ Everything staff might need to change lives in **`js/config.js`**:
   130 µg/m³ standard — a sharav. Air quality is a separate Open-Meteo call; if
   it fails, the rest still shows.
 
-The **water temperature** beside the weather (`#water`) is the park's own
-number, from the bar at the top of its website. `extractWater()` in
-`scripts/parse-events.mjs` reads it off the events page, which is fetched
-anyway, into `water` in `data/events.json`. If the site stops showing it, the
-number is implausible, or the last reading is more than six hours old, the
-tile is left out.
+The **water temperature** (`#water`) rides on a wave beside the weather: the
+top corner of the "Next session" panel rises and breaks, because that panel is
+the water. The number is the park's own, from the bar at the top of its
+website. `extractWater()` in `scripts/parse-events.mjs` reads it off the
+events page, which is fetched anyway, into `water` in `data/events.json`. If
+the site stops showing it, the number is implausible, or the last reading is
+more than six hours old, the wave goes and the panel has a plain corner.
+The weather shares its row with the date, so when the two would touch "feels
+like" is left out.
 
 Display text lives in **`js/strings.js`** — one block per language, so a third
 language is a third block there, nothing else.
@@ -190,8 +193,8 @@ the top of `css/style.css`; in short:
   is water and free spots, yellow is "look at this now". Flat fields, soft
   corners, no shadows.
 - **Type:** Assistant for everything you read: names, times, dates, sentences,
-  in both languages. Early Bird, the display face, only for the four headings
-  and the number of spots left. Not for levels: its "L6" reads as "LG". It has
+  in both languages. Early Bird, the display face, only for the four headings,
+  the water temperature and the number of spots left. Not for levels: its "L6" reads as "LG". It has
   no Hebrew letters, so Hebrew headings are in Assistant. Names that don't fit
   step down in size (`fit()`), they are never cut off. Nothing on the wall is
   smaller than 27px at 1080p.

@@ -135,6 +135,11 @@
       `style="--lap:${lap};width:calc(var(--uh) * ${n * lap});height:calc(var(--uh) * ${crest + body})">` +
       `<path fill="currentColor" d="${d}V${h}H0Z"/></svg>`;
   }
+  // The lead panel's top corner, rising into a breaking wave (#water). Drawn in
+  // pixels of a 1080p screen: the lip's tip is at x 0, the panel's outer edge
+  // at 200 and its top edge at y 130; what's below that covers its round corner.
+  const BREAKER = '<svg viewBox="-40 0 240 172"><path d="M-40 132C6 131 42 118 47 88' +
+    'C50 67 37 56 21 57C12 58 5 63 0 70C2 32 42 0 98 0C158 0 200 44 200 112V172C200 150 184 134 160 132Z"/></svg>';
   const RIDE_LAP = 16; // uh: one wave under the surfer
 
   // The language-change wave: wavy left and right edges, solid in between.
@@ -589,14 +594,15 @@
 
   // The pool's temperature, from the park's own site (scripts/parse-events.mjs).
   // It changes slowly, but a reading from yesterday is not "now": past this
-  // many hours the tile goes rather than show an old number.
+  // many hours the wave goes, and the panel has its plain corner back.
   const WATER_MAX_HOURS = 6;
   function renderWater(now) {
     const w = eventsData && eventsData.water;
     const fresh = w && typeof w.temp === "number" &&
       now - new Date(eventsData.updatedAt) < WATER_MAX_HOURS * 3600000;
+    setClass($("topbar"), fresh ? "has-water" : "");
     setHTML($("water"), fresh
-      ? `<b>${iso(Math.round(w.temp) + "°")}</b><span>${WAVE_ICON}${esc(T.water)}</span>` : "");
+      ? `${BREAKER}<b>${Math.round(w.temp)}°</b><span>${esc(T.water)}</span>` : "");
   }
 
   // Worded at render time (not fetch time) so it follows the language.
@@ -608,10 +614,6 @@
     const uv = Math.round(w.uv);
     const sun = [w.sunrise[0], w.sunset[0], w.sunrise[1]].find((t) => t > now);
     setText($("weather-temp"), `${Math.round(w.temp)}°`);
-    // The corner has room for 30 characters; "feels like" gives way first.
-    const desc = T.wmo[w.code] || "";
-    const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
-    setText($("weather-desc"), full.length > 30 ? desc : full);
     const others = [
       w.rain >= 30 && warn(T.rainChance(w.rain)),
       w.pm10 >= DUST_PM10 && warn(T.dust),
@@ -619,13 +621,28 @@
     // The sun's strength is spelled out only when it has the line to itself.
     const uvWarn = uv < 6 ? [] : [warn(others.length ? `UV ${uv}` // WHO: 6+ is "high"
       : T.uv(uv, T.uvLevels[uv < 8 ? 2 : uv < 11 ? 3 : 4]))];
-    // Room for two things beside the water tile. Warnings, when there are
-    // any, take the place of the everyday facts.
+    // Warnings, when there are any, take the place of the everyday facts.
     const warnings = others.concat(uvWarn);
-    setHTML($("weather-facts"), (warnings.length ? warnings : [
+    const facts = (warnings.length ? warnings : [
       `<span>${WIND_ICON} ${Math.round(w.wind)} ${T.kmh}</span>`,
       sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
-    ].filter(Boolean)).slice(0, 2).join(""));
+    ].filter(Boolean)).slice(0, 2);
+
+    // This corner shares its row with the date, and both change length. When
+    // they would touch, "feels like" gives way first, then the second fact.
+    const line = $("weather-desc"), date = $("date"), desc = T.wmo[w.code] || "";
+    const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
+    const key = [full, facts.join(""), date.textContent, $("topbar").className, uh, fontsReady].join("|");
+    if (line._fit === key) return;
+    line._fit = key;
+    const tight = () => {
+      const a = line.parentNode.parentNode.getBoundingClientRect(), b = date.getBoundingClientRect();
+      return Math.max(a.left - b.right, b.left - a.right) < 1.4 * uh;
+    };
+    setText(line, full);
+    setHTML($("weather-facts"), facts.join(""));
+    if (tight()) setText(line, desc);
+    if (tight()) setHTML($("weather-facts"), facts[0]);
   }
 
   // ---- everything, once a second -------------------------------------------
@@ -652,8 +669,8 @@
       now
     );
     renderEvents(now);
-    renderWeather(now);
     renderWater(now);
+    renderWeather(now);
   }
 
   // ---- data fetching -------------------------------------------------------
@@ -721,8 +738,6 @@
   // Small inline symbols for the wind and sun lines (24x24, sized in em).
   const WIND_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
     'd="M2 9H13A3 3 0 1 0 10 6M2 13H18A3 3 0 1 1 15 16M2 17H9"/></svg>';
-  const WAVE_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
-    'd="M2 10c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0M2 17c3.3-3.4 6.7-3.4 10 0s6.7 3.4 10 0"/></svg>';
   // Half a sun on the horizon.
   const HORIZON_ICON = '<svg class="wx-sm" viewBox="0 0 24 24">' +
     '<path class="i-sun" d="M7.5 16A4.5 4.5 0 0 1 16.5 16Z"/>' +
