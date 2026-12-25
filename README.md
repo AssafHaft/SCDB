@@ -143,15 +143,17 @@ Everything staff might need to change lives in **`js/config.js`**:
   130 µg/m³ standard — a sharav. Air quality is a separate Open-Meteo call; if
   it fails, the rest still shows.
 
-The **water temperature** (`#water`) rides on a wave beside the weather: the
-top corner of the "Next session" panel rises and breaks, because that panel is
-the water. The number is the park's own, from the bar at the top of its
-website. `extractWater()` in `scripts/parse-events.mjs` reads it off the
-events page, which is fetched anyway, into `water` in `data/events.json`. If
-the site stops showing it, the number is implausible, or the last reading is
-more than six hours old, the wave goes and the panel has a plain corner.
-The weather shares its row with the date, so when the two would touch "feels
-like" is left out.
+The **water temperature** (`#water`) is the small card beside the weather: a
+thermometer standing in the pool's water, with no label because it doesn't
+need one. The thermometer's colour and level follow the number, from 12°
+(blue, the coldest the pool gets) to 30° (red, the hottest); the steps are
+`HEAT` in `js/dashboard.js`. The number is the park's own, from the bar at the
+top of its website. `extractWater()` in `scripts/parse-events.mjs` reads it
+off the events page, which is fetched anyway, into `water` in
+`data/events.json`. If the site stops showing it, the number is implausible,
+or the last reading is more than six hours old, the card is left out. The
+weather shares its row with the date, so when the two would touch "feels like"
+is left out.
 
 Display text lives in **`js/strings.js`** — one block per language, so a third
 language is a third block there, nothing else.
@@ -194,8 +196,8 @@ the top of `css/style.css`; in short:
   corners, no shadows.
 - **Type:** Assistant for everything you read: names, times, dates, sentences,
   in both languages. Early Bird, the display face, only for the four headings,
-  the water temperature and the number of spots left. Not for levels: its "L6" reads as "LG". It has
-  no Hebrew letters, so Hebrew headings are in Assistant. Names that don't fit
+  the water temperature and the number of spots left. Not for levels: its "L6"
+  reads as "LG". It has no Hebrew letters, so Hebrew headings are in Assistant. Names that don't fit
   step down in size (`fit()`), they are never cut off. Nothing on the wall is
   smaller than 27px at 1080p.
 - **Motion:** slow water, and the surfer on it. Anything faster happens only

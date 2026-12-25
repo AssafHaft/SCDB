@@ -135,11 +135,6 @@
       `style="--lap:${lap};width:calc(var(--uh) * ${n * lap});height:calc(var(--uh) * ${crest + body})">` +
       `<path fill="currentColor" d="${d}V${h}H0Z"/></svg>`;
   }
-  // The lead panel's top corner, rising into a breaking wave (#water). Drawn in
-  // pixels of a 1080p screen: the lip's tip is at x 0, the panel's outer edge
-  // at 200 and its top edge at y 130; what's below that covers its round corner.
-  const BREAKER = '<svg viewBox="-40 0 240 172"><path d="M-40 132C6 131 42 118 47 88' +
-    'C50 67 37 56 21 57C12 58 5 63 0 70C2 32 42 0 98 0C158 0 200 44 200 112V172C200 150 184 134 160 132Z"/></svg>';
   const RIDE_LAP = 16; // uh: one wave under the surfer
 
   // The language-change wave: wavy left and right edges, solid in between.
@@ -593,16 +588,35 @@
   const DUST_PM10 = 130;
 
   // The pool's temperature, from the park's own site (scripts/parse-events.mjs).
+  // No label: a thermometer standing in water says it in both languages. Its
+  // colour and level follow the number, from the coldest the pool gets (12°,
+  // blue) to the hottest (30°, red).
   // It changes slowly, but a reading from yesterday is not "now": past this
-  // many hours the wave goes, and the panel has its plain corner back.
+  // many hours the tile goes rather than show an old number.
   const WATER_MAX_HOURS = 6;
+  const HEAT = [[12, 38, 104, 201], [16, 46, 146, 204], [19, 74, 178, 170],
+    [22, 232, 184, 74], [26, 224, 122, 52], [30, 206, 48, 38]];
+  function heat(t) {
+    const c = Math.min(Math.max(t, 12), 30);
+    const i = HEAT.findIndex((s, k) => k > 0 && c <= s[0]);
+    const a = HEAT[i - 1], b = HEAT[i], f = (c - a[0]) / (b[0] - a[0]);
+    return {
+      color: `rgb(${[1, 2, 3].map((k) => Math.round(a[k] + (b[k] - a[k]) * f)).join(",")})`,
+      top: (48 - ((c - 12) / 18) * 34).toFixed(1),   // where the column ends, in the drawing below
+    };
+  }
   function renderWater(now) {
     const w = eventsData && eventsData.water;
     const fresh = w && typeof w.temp === "number" &&
       now - new Date(eventsData.updatedAt) < WATER_MAX_HOURS * 3600000;
-    setClass($("topbar"), fresh ? "has-water" : "");
-    setHTML($("water"), fresh
-      ? `${BREAKER}<b>${Math.round(w.temp)}°</b><span>${esc(T.water)}</span>` : "");
+    if (!fresh) return setHTML($("water"), "");
+    const h = heat(w.temp);
+    setHTML($("water"), `<i>${waveSVG(4, 13, 1.3, 6)}</i>` +
+      '<svg class="thermo" viewBox="0 0 30 86">' +
+      '<path class="glass" d="M15 3a8.500 8.500 0 0 0-8.500 8.500V52a13.500 13.500 0 1 0 17 0V11.500A8.500 8.500 0 0 0 15 3Z"/>' +
+      `<path d="M15 ${h.top}V64" stroke="${h.color}" stroke-width="8.500" stroke-linecap="round"/>` +
+      `<circle cx="15" cy="64" r="9.500" fill="${h.color}"/></svg>` +
+      `<b>${Math.round(w.temp)}°</b><i class="front">${waveSVG(4, 16, 1.1, 5)}</i>`);
   }
 
   // Worded at render time (not fetch time) so it follows the language.
@@ -632,7 +646,7 @@
     // they would touch, "feels like" gives way first, then the second fact.
     const line = $("weather-desc"), date = $("date"), desc = T.wmo[w.code] || "";
     const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
-    const key = [full, facts.join(""), date.textContent, $("topbar").className, uh, fontsReady].join("|");
+    const key = [full, facts.join(""), date.textContent, $("water").textContent, uh, fontsReady].join("|");
     if (line._fit === key) return;
     line._fit = key;
     const tight = () => {
