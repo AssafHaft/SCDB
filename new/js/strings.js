@@ -14,7 +14,6 @@ window.STRINGS = {
     nextSession: "Next session",
     now: "In the water now",
     spotsLeft: "Spots left",
-    moreOpen: "More open sessions",
     eventsTitle: "Upcoming events",
 
     startsIn: (d) => `In ${d}`,
@@ -30,8 +29,6 @@ window.STRINGS = {
     closed: "Closed",
     noSession: "No session",
     outOf: "out of", // "6 out of 12"
-    spots: (n) => (n === 1 ? "1 spot" : `${n} spots`),
-    surfers: (n) => (n === 1 ? "1 surfer" : `${n} surfers`),
     gear: (board, suit) =>
       board && suit ? "Softboard & wetsuit included" : board ? "Softboard included" : "Wetsuit included",
 
@@ -40,7 +37,6 @@ window.STRINGS = {
     bookingClosed: "Booking closed",
     noEvents: "No upcoming events",
 
-    updated: (m) => (m < 1 ? "Updated just now" : `Updated ${m} min ago`),
     asOf: (t) => `Correct as of ${t}`,
     noData: "Schedule unavailable",
 
@@ -74,7 +70,6 @@ window.STRINGS = {
     nextSession: "הסשן הבא",
     now: "עכשיו במים",
     spotsLeft: "מקומות פנויים",
-    moreOpen: "עוד סשנים פנויים",
     eventsTitle: "אירועים קרובים",
 
     startsIn: (d) => `בעוד ${d}`,
@@ -90,8 +85,6 @@ window.STRINGS = {
     closed: "סגור",
     noSession: "אין סשן",
     outOf: "מתוך",
-    spots: (n) => (n === 1 ? "מקום אחד" : `${n} מקומות`),
-    surfers: (n) => (n === 1 ? "גולש אחד" : `${n} גולשים`),
     gear: (board, suit) =>
       board && suit ? "כולל גלשן סופט וחליפה" : board ? "כולל גלשן סופט" : "כולל חליפה",
 
@@ -100,7 +93,6 @@ window.STRINGS = {
     bookingClosed: "ההרשמה נסגרה",
     noEvents: "אין אירועים קרובים",
 
-    updated: (m) => (m < 1 ? "עודכן ממש עכשיו" : `עודכן לפני ${m} דק׳`),
     asOf: (t) => `נכון לשעה ${t}`,
     noData: "לוח הזמנים אינו זמין",
 

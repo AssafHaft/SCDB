@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SRF Park TLV — Live</title>
   <link rel="preload" href="assets/fonts/early-bird.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/style.css?v=26" />
+  <link rel="stylesheet" href="css/style.css?v=27" />
 </head>
 <body>
   <!-- #stage is a fixed 16:9 box (sized by js/dashboard.js off window
@@ -42,7 +42,7 @@
           <span class="flag" id="nx-when"></span>
         </div>
         <div class="next-id">
-          <div class="stamp" id="nx-level"></div>
+          <div class="lv stamp" id="nx-level"></div>
           <div class="next-name" id="nx-name"><span></span></div>
         </div>
         <div class="next-time">
@@ -58,25 +58,21 @@
         <!-- Pinned ltr in CSS: Left and Right are the water's sides, not
              reading direction, so they never swap when the page mirrors. -->
         <div class="sides">
-          <div class="side" id="nx-left"><div class="side-water"></div><div class="side-in"></div></div>
-          <div class="side" id="nx-right"><div class="side-water"></div><div class="side-in"></div></div>
+          <div class="side" id="nx-left"></div>
+          <div class="side" id="nx-right"></div>
         </div>
       </div>
-      <div class="surf" id="surf" aria-hidden="true"></div>
+      <div class="swell" id="swell" aria-hidden="true"></div>
     </section>
 
     <section id="lower">
-      <!-- Status, not a call to action: what's in the water, and a board
+      <!-- Status, not a call to action: what's in the water, and a surfer
            riding the wave from the session's start to its end. -->
       <div id="now">
         <h2 id="lbl-now">In the water now</h2>
         <div id="now-rows"></div>
-        <div id="now-facts"></div>
-        <div id="now-ride">
-          <span id="ride-start"></span>
-          <div class="ride" id="ride" aria-hidden="true"></div>
-          <span id="ride-end"></span>
-        </div>
+        <div class="ride" id="ride" aria-hidden="true"></div>
+        <div id="ride-times"><span id="ride-start"></span><span id="ride-left"></span><span id="ride-end"></span></div>
       </div>
 
       <!-- Today's event stays put; the others slide past it one by one. -->
@@ -87,13 +83,6 @@
           <div id="events-view"><div id="events-track"></div></div>
         </div>
       </div>
-    </section>
-
-    <!-- For whoever can't make the next session: everything else that still
-         has room, today and then tomorrow, rolling across the screen. -->
-    <section id="ticker">
-      <h2 id="lbl-more">More open sessions</h2>
-      <div id="tick-view"><div id="tick-track"></div></div>
     </section>
 
   </div>
@@ -109,8 +98,8 @@
        unlabelled: it's for staff, not for customers reading the wall. -->
   <button id="fs-toggle" type="button" aria-label="Toggle full screen"></button>
 
-  <script src="js/config.js?v=26"></script>
-  <script src="js/strings.js?v=26"></script>
-  <script src="js/dashboard.js?v=26"></script>
+  <script src="js/config.js?v=27"></script>
+  <script src="js/strings.js?v=27"></script>
+  <script src="js/dashboard.js?v=27"></script>
 </body>
 </html>
