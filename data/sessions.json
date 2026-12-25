@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:55:31.737Z",
+  "updatedAt": "2026-12-25T13:00:31.579Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -308,7 +308,7 @@
             ]
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -426,7 +426,7 @@
           "side": "right",
           "ageGroup": "adults",
           "places": {
-            "bay": 20
+            "bay": 19
           },
           "capacity": {
             "bay": 24
@@ -445,7 +445,7 @@
           "zone": "reef",
           "places": {
             "right": 15,
-            "left": 15
+            "left": 16
           },
           "capacity": {
             "right": 18,
@@ -632,7 +632,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 8,
+            "right": 7,
             "left": 14
           },
           "capacity": {
@@ -768,11 +768,11 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 6
+            "left": 3
           },
           "capacity": {
             "right": 15,
-            "left": 15
+            "left": 12
           },
           "disabled": false,
           "open": true,
