@@ -37,6 +37,10 @@ deliberately lopsided:
   session, whether the board and wetsuit are included, and a card per side of
   the water that says how many spots are left out of how many ("6 out of 12").
   When a spot is booked, the number pops.
+- **The Bay line** (`#bay`) is one plain line under it: the next beginner
+  lesson that has room, today or tomorrow, with its spots. The lead panel is
+  about the Reef, and a walk-in who has never surfed is looking for the Bay.
+  With no lesson to offer, the line and its space are gone.
 - **In the water now** (`#now`) is a status card: the session, and a surfer who
   rides the wave from its start time to its end.
 - **Upcoming events** (`#events`) slide past one by one
