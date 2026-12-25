@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:35:19.459Z",
+  "updatedAt": "2026-12-25T12:40:26.148Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -321,7 +321,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 2
+            "left": 1
           },
           "capacity": {
             "right": 18,
@@ -522,8 +522,8 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 10,
-            "left": 5
+            "right": 7,
+            "left": 6
           },
           "capacity": {
             "right": 20,
@@ -593,7 +593,7 @@
           "zone": "reef",
           "places": {
             "right": 1,
-            "left": 11
+            "left": 9
           },
           "capacity": {
             "right": 15,
@@ -768,11 +768,11 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 6
+            "left": 3
           },
           "capacity": {
             "right": 15,
-            "left": 15
+            "left": 12
           },
           "disabled": false,
           "open": true,
@@ -808,7 +808,7 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 13
+            "left": 12
           },
           "capacity": {
             "right": 15,
