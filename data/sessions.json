@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:05:22.258Z",
+  "updatedAt": "2026-12-25T08:10:21.462Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -105,7 +105,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 2
+            "left": 3
           },
           "capacity": {
             "right": 15,
@@ -174,14 +174,14 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 1
+            "left": 0
           },
           "capacity": {
             "right": 18,
             "left": 18
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
@@ -290,7 +290,7 @@
           "nameEn": "Improvers (M2)",
           "zone": "reef",
           "places": {
-            "right": 1,
+            "right": 3,
             "left": 5
           },
           "capacity": {
@@ -365,7 +365,7 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 11,
+            "right": 10,
             "left": 10
           },
           "capacity": {
