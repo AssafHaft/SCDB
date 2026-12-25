@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:25:20.124Z",
+  "updatedAt": "2026-12-25T12:30:26.763Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -907,7 +907,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 0,
             "left": 0
           },
           "capacity": {
@@ -915,6 +915,7 @@
             "left": 15
           },
           "disabledSides": [
+            "right",
             "left"
           ],
           "sideNames": {
@@ -925,8 +926,8 @@
             "right": "Expert (T2 Only)",
             "left": "SRF LEAGUE COMP- *Open*"
           },
-          "disabled": false,
-          "open": true,
+          "disabled": true,
+          "open": false,
           "special": false
         },
         {
@@ -938,7 +939,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 0,
             "left": 0
           },
           "capacity": {
@@ -946,6 +947,7 @@
             "left": 15
           },
           "disabledSides": [
+            "right",
             "left"
           ],
           "sideNames": {
@@ -956,8 +958,8 @@
             "right": "Expert (T2 Only)",
             "left": "SRF LEAGUE COMP- *Open*"
           },
-          "disabled": false,
-          "open": true,
+          "disabled": true,
+          "open": false,
           "special": false
         },
         {
@@ -969,7 +971,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 15,
+            "right": 0,
             "left": 0
           },
           "capacity": {
@@ -977,6 +979,7 @@
             "left": 15
           },
           "disabledSides": [
+            "right",
             "left"
           ],
           "sideNames": {
@@ -987,8 +990,8 @@
             "right": "Expert (T2 Only)",
             "left": "SRF LEAGUE COMP- *Open*"
           },
-          "disabled": false,
-          "open": true,
+          "disabled": true,
+          "open": false,
           "special": false
         }
       ]
