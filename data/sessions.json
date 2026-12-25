@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T04:35:22.305Z",
+  "updatedAt": "2026-12-25T04:40:26.374Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -16,7 +16,7 @@
           "zone": "reef",
           "places": {
             "right": 10,
-            "left": 11
+            "left": 9
           },
           "capacity": {
             "right": 18,
@@ -35,8 +35,8 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 3,
-            "left": 0
+            "right": 4,
+            "left": 1
           },
           "capacity": {
             "right": 15,
@@ -365,7 +365,7 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 10
           },
           "capacity": {
