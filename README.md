@@ -34,24 +34,23 @@ is what turns a passer-by into a last-minute sign-up. So the layout is
 deliberately lopsided:
 
 - **Next session** owns the screen (`#next`): when, which level, which
-  session, whether the board and wetsuit are included, and a block per side of
+  session, whether the board and wetsuit are included, and a card per side of
   the water that says how many spots are left out of how many ("6 out of 12").
-  The water in the block says it again without reading: it stands as high as
-  the share of spots left. When a spot is booked, the number pops and the
-  water drops.
-- **In the water now** (`#now`) is a status box: the session, how many are
-  surfing, and a surfer who rides the wave from its start time to its end.
+  When a spot is booked, the number pops.
+- **In the water now** (`#now`) is a status card: the session, and a surfer who
+  rides the wave from its start time to its end.
 - **Upcoming events** (`#events`) slide past one by one
   (`eventsRotateSeconds`). An event that's today stays pinned in first place.
-- **More open sessions** (`#ticker`) rolls along the bottom for whoever can't
-  make the next one: today's remaining sessions, then tomorrow's. Full and
-  closed sessions are left out.
 - Once a minute a wave washes over the screen and leaves it in the other
   language.
 
 Yellow means one thing only: *look at this now*. The session starts within
 `urgentMinutes`, a side is down to its `lastSpots`, the numbers are old, or
 the weather needs a warning.
+
+It hangs in the lobby, so calm is a feature. An earlier version had a rolling
+line of all open sessions, the display font everywhere and hard frames; guests
+found it busy and hard to read. Before adding something, take something out.
 
 Three rules are load-bearing. They're the difference between a screen staff
 trust and one they start apologising for:
@@ -132,8 +131,6 @@ Everything staff might need to change lives in **`js/config.js`**:
 - `lastSpots` — a side with this many spots left or fewer turns yellow.
   Default 3.
 - `eventsRotateSeconds` — how long each event stays before the row slides on.
-- `tickerSessions` / `tickerSpeed` — how many sessions the bottom line lists,
-  and how fast it moves.
 - `weather.latitude/longitude` — park location for Open-Meteo. The weather
   corner shows temperature, condition and "feels like" (coastal humidity),
   wind, the next sunrise/sunset and the UV index in daylight. Warnings take
@@ -178,20 +175,24 @@ To correct a name on the TV, correct it in the club's booking system.
 The screen follows the SRF PARK TLV design system. The rules are written at
 the top of `css/style.css`; in short:
 
-- **Colour:** white sand and deep ocean carry everything. Sky blue is for free
-  spots and yellow for "look at this now", and neither is used for anything
-  else. Solid fields and frames, square corners, no gradients or shadows.
-- **Type:** two faces. Early Bird for numbers, times, levels and Latin names;
-  Heebo for running text and for anything containing Hebrew, which Early Bird
-  has no letters for. Names that don't fit step down in size (`fit()`), they
-  are never cut off. Nothing on the wall is smaller than 27px at 1080p.
+- **Colour:** sand is the page, deep ocean the lead panel and the ink, sky blue
+  is water and free spots, yellow is "look at this now". Flat fields, soft
+  corners, no shadows.
+- **Type:** Assistant for everything you read: names, times, dates, sentences,
+  in both languages. Early Bird, the display face, only for the four headings
+  and the number of spots left. Not for levels: its "L6" reads as "LG". It has
+  no Hebrew letters, so Hebrew headings are in Assistant. Names that don't fit
+  step down in size (`fit()`), they are never cut off. Nothing on the wall is
+  smaller than 27px at 1080p.
+- **Motion:** slow water, and the surfer on it. Anything faster happens only
+  when something changed.
 - **Event pictures** are framed 4:3, the format the club makes them in, so a
   poster never loses its edges.
 - **Fonts are in `assets/fonts/`**, not loaded from Google, so a TV with a
   poor connection can't fall back to a different look. `early-bird.woff2` is
   trimmed to the characters used here and has evened-out line metrics; the
   original sits lower on Linux and Android TVs than on a laptop. Early Bird is
-  a commercial font; Heebo is under the Open Font License.
+  a commercial font; Assistant is under the Open Font License.
 
 ## Two languages, one layout
 
@@ -201,7 +202,7 @@ stylesheet to keep in step. Don't pin a container to one side to "keep it
 still" across the rotation: that is exactly what once made the two languages
 look inconsistent.
 
-The one exception is `.sides`, the pair of blocks for the two sides of the
+The one exception is `.sides`, the pair of cards for the two sides of the
 water. It is locked to `direction: ltr` so that Left Reef is always on the
 left. Keep that pin, or the customer-reported "Right/Left on the wrong side"
 bug comes back.

@@ -15,7 +15,7 @@ window.CONFIG = {
 
   // How long each upcoming event stays before the row slides on by one.
   // Slow on purpose: a wall display should feel alive, not busy.
-  eventsRotateSeconds: 10,
+  eventsRotateSeconds: 15,
 
   // The countdown turns yellow when the next session is this close, to push
   // the last-minute sign-up the dashboard exists to drive. Minutes.
@@ -23,11 +23,6 @@ window.CONFIG = {
 
   // A side with this many spots left or fewer turns yellow: "last spots".
   lastSpots: 3,
-
-  // The moving line at the bottom: how many sessions it lists, and how fast
-  // it moves (percent of the screen's width per second).
-  tickerSessions: 12,
-  tickerSpeed: 5,
 
   // Weather: Open-Meteo, free, no API key, CORS-enabled.
   // Coordinates for the park (Tel Aviv coast). Adjust if needed.

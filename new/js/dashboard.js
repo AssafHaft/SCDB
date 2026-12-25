@@ -30,14 +30,13 @@
   const esc = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // The headline face has no Hebrew letters, so any name that contains
-  // Hebrew is set whole in the text face (.he) instead of switching fonts
-  // halfway through the line. Short brackets stay in one piece: "Expert /
-  // (T2 Only)", never "Expert (T2 / Only)".
+  // Marks a name as Hebrew (.he) or Latin (.la), so the CSS can give it its own
+  // reading direction whichever language the page is in. Short brackets stay
+  // in one piece: "Expert / (T2 Only)", never "Expert (T2 / Only)".
   const HEBREW = /[\u05D0-\u05EA]/;
   const words = (text, cls) => {
-    const c = [cls, HEBREW.test(text) && "he"].filter(Boolean).join(" ");
-    return `<span${c ? ` class="${c}"` : ""}>${
+    const c = [cls, HEBREW.test(text) ? "he" : "la"].filter(Boolean).join(" ");
+    return `<span class="${c}">${
       esc(text).replace(/\([^()]{1,16}\)/g, (m) => m.replace(/ /g, "\u00A0"))}</span>`;
   };
 
@@ -66,7 +65,7 @@
   // Wrap numbers in bidi isolates (LRI…PDI) so "06:00-07:00" never renders
   // reversed inside RTL text.
   const iso = (s) => "\u2066" + s + "\u2069";
-  const range = (s) => iso(`${s.start}-${s.end}`);
+  const range = (s) => iso(`${s.start}\u2013${s.end}`);
   const todayStr = (d) =>
     `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const nextDay = (d) => {
@@ -125,19 +124,18 @@
   }
 
   // ---- drawings ------------------------------------------------------------
-  // The brand's wavy line, `n` waves long and 120 units a wave. The CSS
-  // draws a wave 14.4uh wide (@keyframes roll slides by exactly one), so a
-  // unit is 0.12uh. `fill` closes the shape downwards into a body of water.
-  const WAVE_UH = 14.4;
-  function waveSVG(n, fill) {
+  // The brand's wavy line, closed downwards into a body of water: `n` waves,
+  // each `lap` uh long, `crest` uh from trough to top and `body` uh of water
+  // under that. The CSS slides it by exactly one lap (@keyframes roll).
+  function waveSVG(n, lap, crest, body) {
     let d = "M0 10c20-10 40-10 60 0s";
     for (let i = 1; i < n * 2; i++) d += i % 2 ? "40 10 60 0 " : "40-10 60 0 ";
-    return `<svg class="wave" viewBox="0 0 ${n * 120} 20" style="width:calc(var(--uh) * ${n * WAVE_UH})">` +
-      (fill
-        ? `<path fill="currentColor" d="${d}V20H0Z"/>`
-        : `<path fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" d="${d}"/>`) +
-      "</svg>";
+    const h = 20 * (1 + body / crest);
+    return `<svg class="wave" viewBox="0 0 ${n * 120} ${h}" preserveAspectRatio="none" ` +
+      `style="--lap:${lap};width:calc(var(--uh) * ${n * lap});height:calc(var(--uh) * ${crest + body})">` +
+      `<path fill="currentColor" d="${d}V${h}H0Z"/></svg>`;
   }
+  const RIDE_LAP = 16; // uh: one wave under the surfer
 
   // The language-change wave: wavy left and right edges, solid in between.
   const WASH_SVG =
@@ -182,7 +180,6 @@
     $("lbl-next").textContent = T.nextSession;
     $("lbl-spots").textContent = T.spotsLeft;
     $("lbl-now").textContent = T.now;
-    $("lbl-more").textContent = T.moreOpen;
     $("events-title").textContent = T.eventsTitle;
   }
 
@@ -220,7 +217,6 @@
       start: s.start,
       end: s.end,
       level: s.level,
-      levelName: s.levelName || "",
       name: side in names ? names[side] : s.name,
       nameEn: side in namesEn ? namesEn[side] : s.nameEn,
       gear: (s.gear && s.gear[side]) || [],
@@ -278,7 +274,7 @@
   // One side of the water: its name, and how many of its places are left.
   // `what` names its session when that isn't the one in the headline.
   // Remembers the last count so a booking made while someone is looking is
-  // seen to happen: the number pops, and the water drops (.side-water).
+  // seen to happen: the number pops.
   const lastFree = {};
   function renderSide(side, s, slotKey, what) {
     const box = $("nx-" + side);
@@ -301,27 +297,24 @@
 
     // "out of 12", unless the club's system sends a total that can't be right
     const total = s && s.capacity >= free
-      ? `<div class="side-total">${words(T.outOf)}<b>${s.capacity}</b></div>` : "";
-    box.lastElementChild.innerHTML = head + what + (open
-      ? `<div class="side-count${was !== free ? " is-new" : ""}"><b>${free}</b>${total}</div>`
-      : `<div class="side-word">${words(!s ? T.noSession : s.closed ? T.closed : T.full)}</div>`);
-    if (open && total) box.style.setProperty("--left", (free / s.capacity).toFixed(3));
-    // last spots is a signal, and a signal is one plain colour: no water
+      ? `<div class="side-total">${esc(T.outOf)} ${s.capacity}</div>` : "";
+    box.innerHTML = head + what + (open
+      ? `<div class="side-count${was !== free ? " is-new" : ""}">${free}</div>${total}`
+      : `<div class="side-word">${esc(!s ? T.noSession : s.closed ? T.closed : T.full)}</div>`);
     setClass(box, "side" + (what ? " has-what" : "") + (!open ? " is-shut"
-      : free <= (CONFIG.lastSpots || 0) ? " is-last" : total ? " has-level" : ""));
+      : free <= (CONFIG.lastSpots || 0) ? " is-last" : ""));
     const name = box.querySelector(".side-what");
-    if (name) fit(name, 5.2, 2.5);
+    if (name) fit(name, 3.4, 2.4);
   }
 
   // The next session is the only thing a passer-by can still act on, so it
   // owns the screen: how soon, what level, which session, and — the part
   // that actually converts — how many spots are left on which side.
-  function renderNext(next, now, freshness) {
+  function renderNext(next, now, stale) {
     const when = $("nx-when"), note = $("nx-note");
     const showName = (text) => {
       setHTML($("nx-name"), words(text, "fit"));
-      setClass($("nx-name"), "next-name" + (HEBREW.test(text) ? " he" : ""));
-      fit($("nx-name"), 14, 5);
+      fit($("nx-name"), 8.2, 4);
     };
 
     if (!next) {
@@ -346,12 +339,7 @@
     const split = isSplit(offered);
     setClass($("next"), split ? "is-split" : "");
 
-    // "Advanced" under the L4 is only worth its space if the session's own
-    // name doesn't say it already.
-    const levelName = lead.levelName &&
-      sessionName(lead).toLowerCase().indexOf(lead.levelName.toLowerCase()) === -1
-      ? words(lead.levelName) : "";
-    setHTML($("nx-level"), split ? "" : `<b>${esc(lead.level)}</b>${levelName}`);
+    setText($("nx-level"), split ? "" : lead.level);
     showName(split ? T.splitSlot : sessionName(lead));
     setText($("nx-time"), range(slot));
 
@@ -377,12 +365,11 @@
       renderSide(side, s, `${next.date} ${slot.start} `, what);
     }
 
-    // How far to trust the numbers underneath. Old data says so instead of
-    // passing for live. The booking cutoff is judged against our own clock:
+    // A note only when the numbers underneath can't be taken as live: old
+    // data says so instead of passing for current. The booking cutoff is judged against our own clock:
     // the feed's `open` flag froze it when the file was written.
     const tooLate = joinable.length > 0 && minsAway === 1; // the website's cutoff: the last minute
-    setText(note, freshness.stale || (tooLate ? T.bookingClosed : freshness.text));
-    setClass(note, freshness.stale || tooLate ? "is-warn" : "");
+    setText(note, stale || (tooLate ? T.bookingClosed : ""));
   }
 
   // ---- in the water now ----------------------------------------------------
@@ -407,100 +394,27 @@
       row(esc(sidesOf(slot)[0].level), sessionName(sidesOf(slot)[0]));
     }
     if (lessons.length) row(words(T.bay), joinNames(lessons.map(sessionName)));
-    // More than one thing going on: the names get the facts' line as well.
-    setClass($("now"), rows.length > 1 ? "is-busy" : "");
     setHTML($("now-rows"), `<div>${rows.join("") ||
       `<div class="now-row is-idle">${words(T.nothingInWater, "fit")}</div>`}</div>`);
-    fit($("now-rows"), 5.8, 2.5);
+    fit($("now-rows"), 4.6, 2.5);
 
-    // A closed side (private group, competition) has no bookings to count.
     const run = slot || lessons[0];
-    const surfers = (slot ? sidesOf(slot) : []).concat(lessons)
-      .filter((s) => !s.closed && s.capacity)
-      .reduce((n, s) => n + Math.max(s.capacity - s.free, 0), 0);
-    setHTML($("now-facts"), run
-      ? `<span>${surfers ? esc(T.surfers(surfers)) : ""}</span>` +
-        `<span>${esc(T.endsIn(T.dur(toMin(run.end) - nowMin(now))))}</span>`
-      : "");
-
     // The ride: from the session's start to its end, with the surfer at now.
     // (Hebrew runs it right to left; the CSS mirrors the whole drawing.)
     setText($("ride-start"), run ? iso(run.start) : "");
+    setText($("ride-left"), run ? T.endsIn(T.dur(toMin(run.end) - nowMin(now))) : "");
     setText($("ride-end"), run ? iso(run.end) : "");
     const ride = $("ride");
     setClass(ride, run ? "ride" : "ride is-idle");
     const secs = run ? (nowMin(now) - toMin(run.start)) * 60 + now.getSeconds() : 0;
     const p = run ? secs / ((toMin(run.end) - toMin(run.start)) * 60) : 0;
-    const edge = 4 * uh; // half a surfer, so the ends don't run into the times
+    const edge = 6 * uh; // keeps the whole surfer inside the card
     const x = run ? edge + p * (ride.clientWidth - 2 * edge) : 0;
-    ride.querySelector(".surfer").style.left = ride.querySelector(".ride-done").style.width =
-      `${x.toFixed(1)}px`;
-    // Slide both copies of the wave along with the surfer, so they always sit
-    // on the same point of it: that keeps the bobbing in time with the water.
-    const lap = WAVE_UH * uh;
-    const waves = ride.querySelectorAll(".wave");
-    for (let i = 0; i < waves.length; i++) waves[i].style.left = `${((x % lap) - lap).toFixed(1)}px`;
-  }
-
-  // ---- ticker: what else is open -------------------------------------------
-  // Everything after the next session that still has room, Reef and Bay,
-  // today and then tomorrow. A split slot gives one entry per side.
-  function openSessions(now, next) {
-    const out = [];
-    const addDay = (date, tomorrow) => {
-      const from = tomorrow ? -1 : nowMin(now);
-      const list = [];
-      const isOpen = (s) => !s.closed && s.free > 0;
-      const add = (start, tag, s, free) => list.push({ start, tag, name: sessionName(s), free });
-      for (const slot of reefSlots(sessionsFor(date))) {
-        if (toMin(slot.start) <= from) continue;
-        if (next && next.date === date && next.slot.start === slot.start) continue;
-        const open = sidesOf(slot).filter(isOpen);
-        if (isSplit(open)) open.forEach((s) => add(slot.start, s.level, s, s.free));
-        else if (open.length) add(slot.start, open[0].level, open[0], open.reduce((n, s) => n + s.free, 0));
-      }
-      for (const l of bayLessons(sessionsFor(date))) {
-        if (toMin(l.start) > from && isOpen(l)) add(l.start, T.bay, l, l.free);
-      }
-      list.sort((a, b) => toMin(a.start) - toMin(b.start));
-      if (list.length) list[0].day = tomorrow ? T.tomorrow : T.today;
-      out.push.apply(out, list);
-    };
-    addDay(todayStr(now), false);
-    addDay(todayStr(nextDay(now)), true);
-    return out.slice(0, CONFIG.tickerSessions || 12);
-  }
-
-  let tickerSig = "";
-  function renderTicker(list) {
-    const track = $("tick-track");
-    const sig = [langIdx, fontsReady, uh]
-      .concat(list.map((x) => [x.day, x.start, x.tag, x.name].join(" "))).join("|");
-    if (sig === tickerSig) {
-      // Same sessions: only the counts can have moved. Update them in place
-      // so the line keeps rolling instead of jumping back to its start.
-      const chips = track.querySelectorAll(".tk-free");
-      for (let i = 0; i < chips.length; i++) setText(chips[i], T.spots(list[i % list.length].free));
-      return;
-    }
-    tickerSig = sig;
-    $("ticker").style.visibility = list.length ? "" : "hidden";
-    if (!list.length) { track.innerHTML = ""; return; }
-
-    const items = list.map((x) =>
-      `<div class="tk">${x.day ? `<span class="tk-day${HEBREW.test(x.day) ? " he" : ""}">${esc(x.day)}</span>` : ""}` +
-      `<span>${iso(x.start)}</span><span class="lv${HEBREW.test(x.tag) ? " he" : ""}">${esc(x.tag)}</span>` +
-      `${words(x.name)}<span class="tk-free">${esc(T.spots(x.free))}</span></div>`).join("");
-    const set = (n) => `<div class="tick-set">${items.repeat(n)}</div>`;
-    // The track is two identical sets and moves by one, so the loop has no
-    // seam. A short list is repeated until one set is wider than the view.
-    track.innerHTML = set(1);
-    const width = track.firstElementChild.getBoundingClientRect().width;
-    const view = $("tick-view").clientWidth;
-    const n = Math.max(1, Math.ceil(view / Math.max(width, 1)));
-    track.innerHTML = set(n) + set(n);
-    const speed = (uh * 16 / 9) * (CONFIG.tickerSpeed || 5); // px per second
-    track.style.animationDuration = `${Math.round((width * n) / speed)}s`;
+    ride.querySelector(".surfer").style.left = `${x.toFixed(1)}px`;
+    // Slide the wave along with the surfer, so they always sit on the same
+    // point of it: that keeps the bobbing in time with the water.
+    const lap = RIDE_LAP * uh;
+    ride.querySelector(".wave").style.left = `${((x % lap) - lap).toFixed(1)}px`;
   }
 
   // ---- upcoming events -----------------------------------------------------
@@ -633,7 +547,7 @@
       eventsSliding = false;
       // Catches up on anything that changed meanwhile, such as the language.
       renderEvents(new Date());
-    }, 1200);
+    }, 1500);
   }
 
   // ---- weather -------------------------------------------------------------
@@ -648,8 +562,7 @@
     const w = weather;
     const warn = (s) => `<span class="wx-warn">${esc(s)}</span>`;
     const uv = Math.round(w.uv);
-    const sun = [[true, w.sunrise[0]], [false, w.sunset[0]], [true, w.sunrise[1]]]
-      .find(([, t]) => t > now);
+    const sun = [w.sunrise[0], w.sunset[0], w.sunrise[1]].find((t) => t > now);
     setText($("weather-temp"), `${Math.round(w.temp)}°`);
     setText($("weather-desc"),
       [T.wmo[w.code], T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", "));
@@ -660,8 +573,8 @@
     ].filter(Boolean);
     // Room for three facts, or two warnings; the everyday ones give way.
     setHTML($("weather-facts"), [
-      `<span>${windIcon(w.wind)} ${Math.round(w.wind)} ${T.kmh}</span>`,
-      sun && `<span>${horizonIcon(sun[0])} ${iso(hm(sun[1]))}</span>`,
+      `<span>${WIND_ICON} ${Math.round(w.wind)} ${T.kmh}</span>`,
+      sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
       uv >= 3 && uv < 6 && `<span>UV ${uv}</span>`,
     ].filter(Boolean).slice(0, warnings.length > 1 ? 0 : 3 - warnings.length)
       .concat(warnings).join(""));
@@ -680,19 +593,15 @@
     const ageMin = data && data.updatedAt
       ? Math.max(Math.floor((now - new Date(data.updatedAt)) / 60000), 0)
       : null;
-    const freshness = {
-      text: ageMin == null ? "" : T.updated(ageMin),
-      stale: ageMin != null && ageMin > CONFIG.staleWarnMinutes
-        ? T.asOf(iso(hm(new Date(data.updatedAt)))) : "",
-    };
+    const stale = ageMin != null && ageMin > CONFIG.staleWarnMinutes
+      ? T.asOf(iso(hm(new Date(data.updatedAt)))) : "";
 
-    renderNext(next, now, freshness);
+    renderNext(next, now, stale);
     renderNow(
       reefSlots(today).find((s) => isRunning(s, now)) || null,
       bayLessons(today).filter((s) => isRunning(s, now)),
       now
     );
-    renderTicker(openSessions(now, next));
     renderEvents(now);
     renderWeather(now);
   }
@@ -760,22 +669,13 @@
   }
 
   // Small inline symbols for the wind and sun lines (24x24, sized in em).
-  // The gusts flow faster the windier it is: ~5s a loop when calm, down
-  // to 1s in a strong wind.
-  function windIcon(kmh) {
-    const dur = Math.max(1, 5.5 - Math.round(kmh) / 8).toFixed(1);
-    return `<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind a-flow" style="animation-duration:${dur}s" ` +
-      `d="M2 9H13A3 3 0 1 0 10 6M2 13H18A3 3 0 1 1 15 16M2 17H9"/></svg>`;
-  }
-  // Half a sun on the horizon, rising or sinking behind it.
-  function horizonIcon(rise) {
-    return `<svg class="wx-sm" viewBox="0 0 24 24">` +
-      `<clipPath id="wx-hz"><rect width="24" height="16"/></clipPath>` +
-      `<g clip-path="url(#wx-hz)"><g class="${rise ? "a-rise" : "a-set"}">` +
-      `<circle class="i-sun" cx="12" cy="16" r="4.5"/>` +
-      `<path class="i-ray" d="M7.4 11.4L5.6 9.6M12 9.5V7M16.6 11.4L18.4 9.6"/></g></g>` +
-      `<path class="i-hz" d="M2 16H22"/></svg>`;
-  }
+  const WIND_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
+    'd="M2 9H13A3 3 0 1 0 10 6M2 13H18A3 3 0 1 1 15 16M2 17H9"/></svg>';
+  // Half a sun on the horizon.
+  const HORIZON_ICON = '<svg class="wx-sm" viewBox="0 0 24 24">' +
+    '<path class="i-sun" d="M7.5 16A4.5 4.5 0 0 1 16.5 16Z"/>' +
+    '<path class="i-ray" d="M7.4 11.4L5.6 9.6M12 9.5V7M16.6 11.4L18.4 9.6"/>' +
+    '<path class="i-hz" d="M2 16H22"/></svg>';
 
   async function loadWeather() {
     const get = async (url) => {
@@ -819,12 +719,12 @@
     }
   }
 
-  // Text is measured in two places (the headline and the ticker) and must be
+  // Text is measured to make names fit (see fit) and must be
   // measured again once the real fonts are in. Not awaited: a font that
   // never arrives must not hold up the wall.
   function loadFonts() {
     if (!document.fonts || !document.fonts.load) return;
-    Promise.all(['400 20px "Early Bird"', '500 20px "Heebo"', '700 20px "Heebo"', '900 20px "Heebo"']
+    Promise.all(['400 20px "Early Bird"', '600 20px "Assistant"', '700 20px "Assistant"', '800 20px "Assistant"']
       .map((f) => document.fonts.load(f, "Aא")))
       .then(() => { fontsReady = true; }, (e) => console.warn("fonts failed:", e.message));
   }
@@ -834,12 +734,8 @@
     sizeStage();
     loadFonts();
     // drawings that never change; the CSS moves them
-    $("surf").innerHTML = waveSVG(14, true);
-    ["left", "right"].forEach((side) => {
-      $("nx-" + side).firstElementChild.innerHTML = waveSVG(5, true);
-    });
-    $("ride").innerHTML = `<div class="ride-all">${waveSVG(6)}</div>` +
-      `<div class="ride-done">${waveSVG(6)}</div><div class="surfer">${SURFER}</div>`;
+    $("swell").innerHTML = waveSVG(4, 74, 5.5, 9) + waveSVG(5, 58, 4.5, 4);
+    $("ride").innerHTML = waveSVG(6, RIDE_LAP, 2.6, 5.4) + `<div class="surfer">${SURFER}</div>`;
     $("wash").innerHTML = WASH_SVG;
     window.addEventListener("resize", sizeStage);
 
