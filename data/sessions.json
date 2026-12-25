@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T12:30:26.763Z",
+  "updatedAt": "2026-12-25T12:35:19.459Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -321,7 +321,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 1
+            "left": 2
           },
           "capacity": {
             "right": 18,
@@ -523,7 +523,7 @@
           "zone": "reef",
           "places": {
             "right": 10,
-            "left": 6
+            "left": 5
           },
           "capacity": {
             "right": 20,
@@ -861,18 +861,18 @@
         {
           "start": "15:00",
           "end": "16:00",
-          "level": "L7",
-          "levelName": "Pro",
-          "name": "Turns to Barrels",
-          "nameEn": "Turns to Barrels",
+          "level": "L6",
+          "levelName": "Pro Surfers",
+          "name": "Pro (T2+B2)",
+          "nameEn": "Pro (T2+B2)",
           "zone": "reef",
           "places": {
-            "right": 12,
-            "left": 12
+            "right": 15,
+            "left": 15
           },
           "capacity": {
-            "right": 12,
-            "left": 12
+            "right": 15,
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -903,31 +903,30 @@
           "end": "18:00",
           "level": "L5",
           "levelName": "Expert",
-          "name": "Expert (T2 Only)",
-          "nameEn": "Expert (T2 Only)",
+          "name": "SRF LEAGUE COMP- *Open*",
+          "nameEn": "SRF LEAGUE COMP- *Open*",
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 0
+            "left": 15
           },
           "capacity": {
             "right": 15,
             "left": 15
           },
           "disabledSides": [
-            "right",
-            "left"
+            "right"
           ],
           "sideNames": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
           "sideNamesEn": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
-          "disabled": true,
-          "open": false,
+          "disabled": false,
+          "open": true,
           "special": false
         },
         {
@@ -935,31 +934,30 @@
           "end": "19:00",
           "level": "L5",
           "levelName": "Expert",
-          "name": "Expert (T2 Only)",
-          "nameEn": "Expert (T2 Only)",
+          "name": "SRF LEAGUE COMP- *Open*",
+          "nameEn": "SRF LEAGUE COMP- *Open*",
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 0
+            "left": 15
           },
           "capacity": {
             "right": 15,
             "left": 15
           },
           "disabledSides": [
-            "right",
-            "left"
+            "right"
           ],
           "sideNames": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
           "sideNamesEn": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
-          "disabled": true,
-          "open": false,
+          "disabled": false,
+          "open": true,
           "special": false
         },
         {
@@ -967,31 +965,30 @@
           "end": "20:00",
           "level": "L5",
           "levelName": "Expert",
-          "name": "Expert (T2 Only)",
-          "nameEn": "Expert (T2 Only)",
+          "name": "SRF LEAGUE COMP- *Open*",
+          "nameEn": "SRF LEAGUE COMP- *Open*",
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 0
+            "left": 15
           },
           "capacity": {
             "right": 15,
             "left": 15
           },
           "disabledSides": [
-            "right",
-            "left"
+            "right"
           ],
           "sideNames": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
           "sideNamesEn": {
-            "right": "Expert (T2 Only)",
-            "left": "SRF LEAGUE COMP- *Open*"
+            "right": "SRF LEAGUE COMP- *Open*",
+            "left": "Expert (T2 Only)"
           },
-          "disabled": true,
-          "open": false,
+          "disabled": false,
+          "open": true,
           "special": false
         }
       ]
