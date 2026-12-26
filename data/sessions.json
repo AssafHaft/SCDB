@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:00:32.572Z",
+  "updatedAt": "2026-12-26T07:05:21.922Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -95,7 +95,7 @@
           "zone": "reef",
           "places": {
             "right": 3,
-            "left": 7
+            "left": 4
           },
           "capacity": {
             "right": 18,
@@ -154,7 +154,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 2
+            "left": 1
           },
           "capacity": {
             "right": 20,
@@ -183,7 +183,7 @@
           "nameEn": "Turns to Barrels",
           "zone": "reef",
           "places": {
-            "right": 1,
+            "right": 2,
             "left": 0
           },
           "capacity": {
@@ -203,7 +203,7 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 11,
+            "right": 12,
             "left": 10
           },
           "capacity": {
@@ -438,7 +438,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 13,
+            "right": 12,
             "left": 12
           },
           "capacity": {
