@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T17:25:19.177Z",
+  "updatedAt": "2026-12-26T17:30:23.754Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -419,7 +419,7 @@
           "zone": "reef",
           "places": {
             "right": 17,
-            "left": 16
+            "left": 15
           },
           "capacity": {
             "right": 18,
@@ -692,27 +692,16 @@
           "end": "12:00",
           "level": "L3",
           "levelName": "Intermediate",
-          "name": "סשן לונגבורד עם יונתן אמיר",
-          "nameEn": "סשן לונגבורד עם יונתן אמיר",
+          "name": "Intermediate (M3)",
+          "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 0,
+            "right": 18,
             "left": 17
           },
           "capacity": {
-            "right": 6,
+            "right": 18,
             "left": 18
-          },
-          "disabledSides": [
-            "right"
-          ],
-          "sideNames": {
-            "right": "סשן לונגבורד עם יונתן אמיר",
-            "left": "Intermediate (M3)"
-          },
-          "sideNamesEn": {
-            "right": "סשן לונגבורד עם יונתן אמיר",
-            "left": "Intermediate (M3)"
           },
           "disabled": false,
           "open": true,
