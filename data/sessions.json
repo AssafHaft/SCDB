@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:45:23.668Z",
+  "updatedAt": "2026-12-26T07:50:25.270Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -94,7 +94,7 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 2,
+            "right": 1,
             "left": 3
           },
           "capacity": {
@@ -114,8 +114,8 @@
           "nameEn": "2B Or Not 2B (B2+B3) - Barrel Fest",
           "zone": "reef",
           "places": {
-            "right": 4,
-            "left": 3
+            "right": 5,
+            "left": 0
           },
           "capacity": {
             "right": 15,
@@ -203,7 +203,7 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 11,
+            "right": 12,
             "left": 11
           },
           "capacity": {
@@ -224,7 +224,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 6
+            "left": 7
           },
           "capacity": {
             "right": 15,
@@ -284,7 +284,7 @@
           "zone": "reef",
           "places": {
             "right": 13,
-            "left": 7
+            "left": 8
           },
           "capacity": {
             "right": 18,
