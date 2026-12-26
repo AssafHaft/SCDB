@@ -5,22 +5,49 @@ spots are left on each side, what's in the water now, everything else that
 still has room, upcoming park events, clock and weather. One static page, no
 backend, no login — hosted free on GitHub Pages.
 
-## Two designs, for now
+## Three designs, for now
 
-The new design is on trial, so both are online and read the same `data/`:
+Two newer designs are on trial, so all three are online and read the same
+`data/`:
 
 - **`/`** — the original design (`index.html`, `css/`, `js/`, `assets/`).
 - **`/new/`** — the new design (the same files, inside `new/`).
+- **`/list/`** — the new design's look, with the day as a list of sessions and
+  the events beside it. See "The session list" below.
 
-To try the new one, open `/new/` on the TV; to go back, open the main address.
-**Everything below describes the new design**: read `js/config.js` as
+To try one, open its address on the TV; to go back, open the main address.
+**Everything below describes `/new/`**: read `js/config.js` as
 `new/js/config.js`, `css/style.css` as `new/css/style.css`, and so on. While
-both are online, the scripts must keep every field the original design reads
-from `data/`: add fields, don't rename or remove them.
+they are all online, the scripts must keep every field the original design
+reads from `data/`: add fields, don't rename or remove them.
 
-When the trial ends: if the new design stays, move the original into `old/`
-and `new/` to the root; if not, delete `new/`. A page inside a folder reads
-its data from `../data/` (`sessionsUrl` / `eventsUrl` in its `js/config.js`).
+When the trial ends: move the original into `old/`, the winner to the root,
+and delete the other. **`/list/` uses the settings, wording, fonts and logo in
+`new/`**, so if it wins, first move `new/js/config.js`, `new/js/strings.js`
+and `new/assets/` into it. A page inside a folder reads its data from
+`../data/` (`sessionsUrl` / `eventsUrl` in `js/config.js`).
+
+### The session list
+
+`/list/` answers "what's on, and when can I get in?" for more than the next
+session. Four rows with the same columns (level, name and time, then the two
+sides of the water), in this order:
+
+1. **In the water now**, with the surfer riding from its start to its end.
+2. **The next session**, still the one large dark panel: the reasons under
+   "What it's for" hold here too.
+3. **The sessions after it**, running on into tomorrow.
+4. **The Bay**: the next beginner lesson with room, today or tomorrow, with a
+   card for each age group.
+
+With nobody in the water, or no lesson to offer, that row makes way for one
+more session. Yellow is for the next session only. When a session starts, the
+rows roll in again one after the other. The events stay on the left in both
+languages: the club asked for that, and it is the one exception here to
+"don't pin a container to one side" below.
+
+`list/js/dashboard.js` is a sibling of `new/js/dashboard.js`: a fix to the
+schedule, weather or language code belongs in both.
 
 ## What it's for
 

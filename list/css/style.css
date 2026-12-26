@@ -1,0 +1,607 @@
+/* ---------------------------------------------------------------------------
+ * TV dashboard, session list. The SRF PARK TLV design system as /new/ uses it:
+ * its style.css explains the type, the colours, the motion and what the TV's
+ * old browser can't do, and all of that holds here. In one breath: Assistant
+ * for what you read, Early Bird for headings and spots; sand, shell, ocean,
+ * sky; slow water only; grids instead of flexbox `gap`.
+ *
+ * What is different here:
+ *  - The day is a list. Four rows with the same columns: level, name and time,
+ *    then the two sides of the water (--stamp and --side set their widths).
+ *    Only the next session is dark and large.
+ *  - Sun (yellow) is for that row alone. On every row it would be everywhere on
+ *    a busy day, and mean nothing.
+ *  - The events stay on the left in both languages, as the club asked. Inside
+ *    each half the text still follows the page's direction.
+ * ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Early Bird";
+  src: url("../../new/assets/fonts/early-bird.woff2") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 600; font-display: block;
+  src: url("../../new/assets/fonts/assistant-600-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 600; font-display: block;
+  src: url("../../new/assets/fonts/assistant-600-hebrew.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 700; font-display: block;
+  src: url("../../new/assets/fonts/assistant-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 700; font-display: block;
+  src: url("../../new/assets/fonts/assistant-700-hebrew.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 800; font-display: block;
+  src: url("../../new/assets/fonts/assistant-800-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Assistant"; font-weight: 800; font-display: block;
+  src: url("../../new/assets/fonts/assistant-800-hebrew.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+20AA, U+FB1D-FB4F;
+}
+
+:root {
+  --uw: 1vw;   /* overridden in px by js/dashboard.js's sizeStage() */
+  --uh: 1vh;
+
+  --sand: #e1dad0;         /* white-sand: the page */
+  --shell: #f5f1ea;        /* the two cards, and text on ocean */
+  --ocean: #243d44;        /* deep-ocean: ink, and the lead panel */
+  --swell-1: #2b4850;      /* the water inside the lead panel, */
+  --swell-2: #33545c;      /*   two shades off the ocean and no more */
+  --sky: #c2eaea;          /* sky-blue: water, free spots */
+  --sun: #eab676;          /* sunshine-yellow, eased off for a big area */
+  --sun-deep: #da944f;     /* sunshine-yellow as in the brand book: icons */
+  --ink-2: #4d666d;        /* quieter ink on sand and shell (5:1) */
+  --mist: #b4c6c7;         /* quieter text on ocean */
+
+  --display: "Early Bird", "Assistant", "Segoe UI", system-ui, sans-serif;
+  --text: "Assistant", "Segoe UI", system-ui, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--sand);
+  color: var(--ocean);
+  font-family: var(--text);
+  font-weight: 600;
+  cursor: none;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Hidden full-screen toggle: a transparent hit target in the true top-right
+   corner of the viewport (not the stage, so it stays reachable when the
+   layout letterboxes). opacity:0 rather than visibility/display so it still
+   takes clicks and taps. */
+#fs-toggle {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 9vw;
+  height: 12vh;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+  cursor: none;
+  z-index: 10;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* the fixed 16:9 box; see the sizing note above */
+#stage {
+  position: relative;
+  width: calc(var(--uw) * 100);
+  height: calc(var(--uh) * 100);
+  overflow: hidden;
+  flex-shrink: 0;
+
+  /* the type scale, with its size on a 1080p screen */
+  --t-1: calc(var(--uh) * 2.6);    /*  28px  date, weather, quiet lines        */
+  --t-2: calc(var(--uh) * 3);      /*  32px  events, countdown, ride times     */
+  --t-3: calc(var(--uh) * 3.5);    /*  38px  times in the list, side names     */
+  --t-4: calc(var(--uh) * 4);      /*  43px  headings                          */
+  --t-5: calc(var(--uh) * 4.8);    /*  52px  names in the list (fits down)     */
+  --t-6: calc(var(--uh) * 7.4);    /*  80px  clock, temperature                */
+  /* The lead's own sizes, and the numbers in Early Bird, are set where used. */
+
+  --r-1: calc(var(--uh) * 3);      /* corners: panel and cards … */
+  --r-2: calc(var(--uh) * 1.8);    /* … and what sits inside them */
+}
+
+/* ---- shared pieces ------------------------------------------------------ */
+h2 {
+  font-family: var(--display);
+  font-size: var(--t-4);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+html[lang="he"] h2 { font-family: var(--text); font-weight: 800; }
+
+/* Every name keeps its own reading direction wherever it stands, or its
+   brackets and asterisks land on the wrong side ("**Open" for "*Open*").
+   Alignment still follows the page. */
+span.he { direction: rtl; unicode-bidi: isolate; }
+span.la { direction: ltr; unicode-bidi: isolate; }
+html[dir="ltr"] span.he { text-align: left; }
+html[dir="rtl"] span.la { text-align: right; }
+#next .side span { text-align: center; }
+.fit { min-width: 0; }
+
+/* level badge: L0 … L7, or "Bay" */
+.lv {
+  direction: ltr;   /* "← L4", in both languages */
+  display: inline-block;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--ocean);
+  color: var(--shell);
+  border-radius: 0.3em;
+  padding: 0.18em 0.42em 0.22em;
+}
+.lv svg { width: 0.95em; height: 0.6em; margin-right: 0.25em; }
+.side-name path, .lv path { fill: none; stroke: currentColor; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Water: a filled wave, `--lap` uh long (waveSVG in js), sliding by one lap. */
+.wave { display: block; animation: roll 7s linear infinite; }
+@keyframes roll { to { transform: translateX(calc(var(--uh) * -1 * var(--lap))); } }
+
+/* ---- layout ------------------------------------------------------------- */
+#dashboard {
+  display: grid;
+  grid-template-rows: calc(var(--uh) * 10) minmax(0, 1fr);
+  gap: calc(var(--uh) * 2.4);
+  height: 100%;
+  min-height: 0;
+  padding: calc(var(--uh) * 2.2) calc(var(--uw) * 2.5) calc(var(--uh) * 2.8);
+}
+/* Events on the left in both languages, so nothing changes sides when the
+   language does; inside, each half follows the page's direction. */
+#board {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: calc(var(--uw) * 19.8) minmax(0, 1fr);
+  gap: calc(var(--uw) * 1.4);
+  min-height: 0;
+}
+html[dir="rtl"] #events, html[dir="rtl"] #list { direction: rtl; }
+#list {
+  --side: calc(var(--uw) * 14.2);   /* one side of the water, in every row */
+  --stamp: calc(var(--uh) * 12.6);  /* the level, in every row */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+#list > * + * { margin-top: calc(var(--uh) * 1.6); }
+#list > .is-off { display: none; }
+#now.is-off + #next { margin-top: 0; }
+.no-events { grid-template-columns: minmax(0, 1fr) !important; }
+.no-events #events { display: none; }
+#now, .later { flex: none; }
+#now { height: calc(var(--uh) * 16.6); }
+#now.is-tall { height: calc(var(--uh) * 20.8); }   /* two sessions in the Reef and one in the Bay */
+.later { height: calc(var(--uh) * 12); }
+#next { flex: 1 1 0; }
+
+#now, .later, #events { background: var(--shell); border-radius: var(--r-1); min-width: 0; }
+#now, .later { padding: 0 calc(var(--uw) * 1.2) 0 calc(var(--uw) * 2); }
+html[dir="rtl"] #now, html[dir="rtl"] .later { padding: 0 calc(var(--uw) * 2) 0 calc(var(--uw) * 1.2); }
+.stamp { width: var(--stamp); text-align: center; border-radius: var(--r-2); }
+
+/* a session started: the rows roll in one after the other, like a set of waves */
+.is-new > * { animation: roll-in 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.is-new > *:nth-child(2) { animation-delay: 0.18s; }
+.is-new > *:nth-child(3) { animation-delay: 0.36s; }
+.is-new > *:nth-child(4) { animation-delay: 0.54s; }
+.is-new > *:nth-child(n + 5) { animation-delay: 0.72s; }
+@keyframes roll-in { from { transform: translateY(calc(var(--uh) * 7)); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---- top bar ------------------------------------------------------------ */
+/* Equal outer columns keep the clock dead centre however wide the weather
+ * gets on a given day. */
+#topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+}
+.logo { height: calc(var(--uh) * 9.6); width: auto; justify-self: start; }
+.datetime { text-align: center; }
+#clock { font-size: var(--t-6); font-weight: 700; line-height: 0.9; }
+#date { font-size: var(--t-1); line-height: 1; margin-top: calc(var(--uh) * 0.8); color: var(--ink-2); }
+
+.weather {
+  justify-self: end;
+  display: grid;
+  grid-auto-flow: column;
+  gap: calc(var(--uw) * 0.8);
+  align-items: center;
+}
+#weather-temp { font-size: var(--t-6); font-weight: 700; line-height: 1; }
+.wx-lines {
+  display: grid;
+  gap: calc(var(--uh) * 0.7);
+  font-size: var(--t-1);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+#weather-facts {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: calc(var(--uw) * 1.2);
+}
+/* The pool's temperature: a small card of the pool's own water, the same as
+   in "In the water now", with a thermometer and the number standing in it.
+   Always ltr, thermometer first. */
+#water {
+  position: relative;
+  z-index: 0;            /* with overflow, so old browsers clip the water too */
+  overflow: hidden;
+  direction: ltr;
+  width: calc(var(--uh) * 13.4);
+  height: calc(var(--uh) * 8.2);
+  border-radius: var(--r-2);
+  background: var(--shell);
+  margin-left: calc(var(--uw) * 0.5);   /* not margin-inline-start: that follows its own ltr */
+}
+html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
+#water:empty { display: none; }
+#water i { position: absolute; z-index: -1; left: 0; top: calc(var(--uh) * 3.3); color: var(--sky); }
+#water .front { z-index: 1; top: calc(var(--uh) * 4.5); opacity: 0.2; }   /* over the number's feet */
+#water .wave { animation-duration: 15s; }
+#water .front .wave { animation-duration: 21s; }
+#water b {
+  display: block;
+  padding: calc(var(--uh) * 1.05) calc(var(--uh) * 0.6) 0 calc(var(--uh) * 3.5);
+  font-family: var(--display);
+  font-size: calc(var(--uh) * 5.9);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+.thermo { position: absolute; z-index: 2; left: calc(var(--uh) * 1.25); top: calc(var(--uh) * 1); width: calc(var(--uh) * 2.17); height: calc(var(--uh) * 6.2); fill: none; }
+.thermo .glass { fill: var(--shell); stroke: var(--ocean); stroke-width: 3.6; }
+/* a condition worth changing plans for: high UV, rain, dust */
+.wx-warn { background: var(--sun); color: var(--ocean); font-weight: 700; padding: 0 0.5em; border-radius: 0.35em; }
+
+/* Weather icon: inline SVG (old TV browsers can't be trusted with emoji) */
+.wx-icon { width: calc(var(--uh) * 8); height: calc(var(--uh) * 8); }
+.wx-icon svg { display: block; width: 100%; height: 100%; }
+.wx-sm { width: 1.35em; height: 1.35em; vertical-align: -0.34em; overflow: visible; }
+.i-sun { fill: var(--sun-deep); }
+.i-ray { fill: none; stroke: var(--sun-deep); stroke-width: 3.5; stroke-linecap: round; }
+.wx-sm .i-ray { stroke-width: 1.9; }
+.i-cloud { fill: var(--shell); stroke: var(--ocean); stroke-width: 2.5; stroke-linejoin: round; }
+.i-cloud.back { fill: var(--sky); }
+.i-drop, .i-fog { fill: none; stroke: var(--ocean); stroke-width: 3.5; stroke-linecap: round; }
+.i-bolt { fill: var(--sun-deep); stroke: var(--ocean); stroke-width: 2; stroke-linejoin: round; }
+.i-wind, .i-hz { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
+
+/* Weather motion. Translations are in SVG user units (1px = 1 unit of the
+ * icon's viewBox), so they scale with the icon. Only the big icon moves; the
+ * small ones beside the text hold still. */
+.a-spin  { animation: wx-spin 60s linear infinite; }
+.a-rock  { animation: wx-rock 10s ease-in-out infinite; }
+.a-drift { animation: wx-drift 10s ease-in-out infinite; }
+.a-drift.back { animation-delay: -5s; }
+.a-fall  { animation: wx-fall 1.6s linear infinite; }
+.a-flash { animation: wx-flash 6s linear infinite; }
+@keyframes wx-spin  { to { transform: rotate(360deg); } }
+@keyframes wx-rock  { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes wx-drift { 0%, 100% { transform: translateX(-2.5px); } 50% { transform: translateX(2.5px); } }
+@keyframes wx-fall  { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
+@keyframes wx-flash { 0%, 84%, 88%, 92%, 100% { opacity: 1; } 86%, 90% { opacity: 0.15; } }
+
+
+/* ---- in the water now ---------------------------------------------------- */
+#now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--uw) * 1.6);
+}
+.now-what { display: grid; grid-template-rows: auto calc(var(--uh) * 8.2); gap: calc(var(--uh) * 1); min-width: 0; }
+.is-tall .now-what { grid-template-rows: auto calc(var(--uh) * 12.6); }
+#now-rows { display: grid; align-items: center; min-width: 0; min-height: 0; font-size: var(--t-5); }
+.now-row {
+  display: grid;
+  grid-template-columns: var(--stamp) minmax(0, 1fr);   /* the names line up all the way down */
+  align-items: center;
+  gap: calc(var(--uw) * 1.5);
+  font-weight: 700;
+  line-height: 1.08;
+}
+.now-row + .now-row { margin-top: 0.22em; }
+.now-row .lv { text-align: center; padding: 0.12em 0 0.18em; border-radius: calc(var(--uh) * 1); }
+.now-row .fit { line-height: 1.02; }
+/* The ride: the session from start to end, with the surfer at now. It stands
+   where the other rows have their two sides. */
+.ride-card {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  width: calc(var(--side) * 2 + var(--uw) * 1);
+  height: calc(var(--uh) * 13);
+  border-radius: var(--r-2);
+  background: var(--sand);
+}
+.ride { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(var(--uh) * 6.6); direction: ltr; color: var(--sky); }
+html[dir="rtl"] .ride { transform: scaleX(-1); }
+.ride .wave { position: absolute; top: 0; animation-duration: 6s; }
+.surfer {
+  position: absolute;
+  bottom: calc(var(--uh) * 4.9);
+  width: calc(var(--uh) * 7.4);
+  margin-left: calc(var(--uh) * -3.7);
+  color: var(--ocean);
+  animation: bob 6s linear infinite;
+}
+.surfer svg { display: block; width: 100%; height: calc(var(--uh) * 5.76); }
+@keyframes bob {
+  0%   { transform: translateY(0) rotate(-9deg); animation-timing-function: ease-out; }
+  25%  { transform: translateY(calc(var(--uh) * -0.7)) rotate(0deg); animation-timing-function: ease-in; }
+  50%  { transform: translateY(0) rotate(9deg); animation-timing-function: ease-out; }
+  75%  { transform: translateY(calc(var(--uh) * 0.7)) rotate(0deg); animation-timing-function: ease-in; }
+  100% { transform: translateY(0) rotate(-9deg); }
+}
+#ride-times {
+  position: absolute;
+  left: calc(var(--uw) * 1.1);
+  right: calc(var(--uw) * 1.1);
+  bottom: calc(var(--uh) * 1.1);
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: var(--t-2);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+#ride-left { font-size: var(--t-1); font-weight: 600; }
+
+/* ---- the next session (the lead) ---------------------------------------- */
+#next {
+  position: relative;
+  z-index: 0;            /* with overflow, so old browsers clip the water too */
+  overflow: hidden;
+  border-radius: var(--r-1);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: calc(var(--uw) * 1.6);
+  padding: calc(var(--uh) * 2.2) calc(var(--uw) * 1.2) calc(var(--uh) * 2.2) calc(var(--uw) * 2);
+  background: var(--ocean);
+  color: var(--shell);
+  min-height: 0;
+}
+html[dir="rtl"] #next { padding-left: calc(var(--uw) * 1.2); padding-right: calc(var(--uw) * 2); }
+.swell { position: absolute; z-index: -1; top: 0; left: 0; right: 0; bottom: 0; direction: ltr; }
+.swell .wave { position: absolute; left: 0; bottom: 0; color: var(--swell-1); animation-duration: 34s; }
+.swell .wave + .wave { color: var(--swell-2); animation-duration: 23s; }
+
+.head {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
+  align-items: center;
+  gap: calc(var(--uw) * 1.2);
+  height: calc(var(--uh) * 5);
+}
+#next h2 { font-size: calc(var(--uh) * 4.4); color: var(--sky); }
+.next-spots .head { justify-content: space-between; }
+
+.flag {
+  font-size: var(--t-2);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0.34em 0.8em 0.38em;
+  border-radius: 9em;
+  background: rgba(194, 234, 234, 0.14);
+  color: var(--sky);
+}
+.flag:empty { display: none; }
+.flag.is-soon { background: var(--sun); color: var(--ocean); }
+
+.next-what { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
+.next-id {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: calc(var(--uw) * 1.5);
+  min-height: 0;
+}
+#nx-level { font-size: calc(var(--uh) * 7.2); padding: 0.16em 0 0.22em; background: var(--shell); color: var(--ocean); }
+.stamp:empty { display: none; }
+#nx-level:empty + .next-name { grid-column: 1 / -1; }
+#next.is-idle { grid-template-columns: minmax(0, 1fr); }
+.is-idle .next-spots { display: none; }
+.next-name {
+  display: flex;
+  align-items: center;
+  height: calc(var(--uh) * 15);
+  font-weight: 700;
+  line-height: 1.05;
+  min-width: 0;
+}
+.next-time { display: grid; grid-auto-flow: column; justify-content: start; align-items: center; gap: calc(var(--uw) * 1.8); height: calc(var(--uh) * 6); }
+#nx-time { font-size: calc(var(--uh) * 6.2); font-weight: 700; line-height: 1; white-space: nowrap; }
+#nx-gear { font-size: var(--t-1); font-weight: 600; line-height: 1.1; color: var(--sky); }
+
+/* ---- spots left, one per side of the water ------------------------------- */
+.next-spots { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: calc(var(--uh) * 1.2); }
+#nx-note { font-size: var(--t-1); line-height: 1; white-space: nowrap; background: var(--sun); color: var(--ocean); font-weight: 700; padding: 0.4em 0.8em; border-radius: 9em; }
+#nx-note:empty { display: none; }
+
+.sides {
+  direction: ltr;   /* never mirrors: Left and Right are real sides of the water */
+  display: grid;
+  grid-template-columns: repeat(2, var(--side));
+  gap: calc(var(--uw) * 1);
+  min-height: 0;
+}
+.side {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+  padding: calc(var(--uh) * 1.8) calc(var(--uw) * 0.6) calc(var(--uh) * 1.7);
+  border-radius: var(--r-2);
+  background: var(--sky);
+  color: var(--ocean);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.side-name {
+  display: grid;
+  grid-auto-flow: column;
+  align-items: center;
+  gap: calc(var(--uw) * 0.6);
+  font-size: var(--t-3);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.side-name svg { display: block; width: 1.1em; height: 0.7em; }
+.side-free { display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; height: 100%; }
+.side-count { font-family: var(--display); font-size: calc(var(--uh) * 13.4); line-height: 0.74; }
+.side-total { font-size: var(--t-3); font-weight: 700; line-height: 1; white-space: nowrap; }
+.side-word { grid-row: 1 / -1; font-size: calc(var(--uh) * 5.6); font-weight: 700; line-height: 1; text-align: center; }
+
+.side-count.is-new { animation: pop 0.9s ease-out; }
+@keyframes pop { 0% { transform: scale(1); } 25% { transform: scale(1.14); } 60% { transform: scale(0.98); } 100% { transform: scale(1); } }
+
+.side.is-last { background: var(--sun); }
+#next .side.is-shut { background: rgba(245, 241, 234, 0.09); color: var(--mist); }
+
+/* a side whose session isn't the one in the headline names its own */
+.side.has-what { grid-template-rows: auto auto minmax(0, 1fr); padding-top: calc(var(--uh) * 1.4); }
+.side-what { display: flex; align-items: center; justify-content: center; width: 100%; height: calc(var(--uh) * 6); margin-top: calc(var(--uh) * 0.5); font-weight: 600; line-height: 1.05; text-align: center; }
+.side-what > div { display: grid; grid-auto-flow: column; align-items: center; gap: calc(var(--uw) * 0.6); min-width: 0; }
+.has-what .side-free { grid-template-rows: none; grid-auto-flow: column; gap: calc(var(--uw) * 0.7); }
+html[dir="rtl"] .has-what .side-free { direction: rtl; }
+.has-what .side-count { font-size: calc(var(--uh) * 9.6); }
+.has-what .side-total { font-size: var(--t-2); }
+.has-what .side-word { font-size: calc(var(--uh) * 4.6); }
+.is-split .sides { grid-template-columns: repeat(2, calc(var(--uw) * 18)); }
+
+/* ---- the sessions after it ------------------------------------------------ */
+/* The same columns as the lead, one line lower in voice. */
+.later {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: calc(var(--uw) * 1.5);
+}
+.later .stamp { font-size: calc(var(--uh) * 5); padding: 0.2em 0 0.26em; }
+.later .stamp:empty + .later-what { grid-column: 1 / 3; }
+.later-what { min-width: 0; }
+.later-name { display: flex; align-items: center; height: calc(var(--uh) * 5.4); font-weight: 700; line-height: 1.02; min-width: 0; }
+.later-time { display: grid; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: calc(var(--uw) * 1); font-size: var(--t-3); line-height: 1.1; white-space: nowrap; }
+.later-time b { font-weight: 700; }
+.later-time span { font-size: var(--t-1); color: var(--ink-2); }
+/* "← 3 out of 18": the arrow says which side, the column under the lead's
+   card confirms it */
+.later .side { height: calc(var(--uh) * 8.2); grid-template-rows: none; grid-template-columns: auto minmax(0, 1fr); padding: 0 calc(var(--uw) * 0.8); }
+.later .side + .side { grid-template-columns: minmax(0, 1fr) auto; }
+.later .side + .side .side-name { grid-column: 2; grid-row: 1; }
+.later .side + .side .side-free { grid-column: 1; grid-row: 1; }
+.later .side-name { font-size: var(--t-2); }
+.later .side-free { grid-template-rows: none; grid-auto-flow: column; gap: calc(var(--uw) * 0.6); }
+html[dir="rtl"] .later .side-free { direction: rtl; }
+.later .side-count { font-size: calc(var(--uh) * 6.2); font-weight: 400; }
+.later .side-total { font-size: calc(var(--uh) * 2.8); font-weight: 600; }
+.later .side-word { font-size: var(--t-3); }
+/* sun is for the next session alone: here it would be everywhere on a busy day */
+.later .side.is-last { background: var(--sky); }
+.later .side.is-shut { background: var(--sand); color: var(--ink-2); }
+
+/* The Bay has lessons rather than sides: a card for each that starts then,
+   with who it is for. */
+.sides.is-bay { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); width: calc(var(--side) * 2 + var(--uw) * 1); }
+html[dir="rtl"] .sides.is-bay { direction: rtl; }
+.later .is-bay .side, .later .is-bay .side + .side { grid-template-columns: none; grid-auto-flow: column; justify-content: space-evenly; gap: calc(var(--uw) * 0.6); }
+.bay-who { font-size: calc(var(--uh) * 2.8); font-weight: 600; line-height: 1.05; text-align: center; min-width: 0; }
+/* three or more at once hasn't happened; if it does, who it's for goes on top */
+.is-many .side, .is-many .side + .side { grid-auto-flow: row !important; align-content: space-evenly; gap: 0; padding: 0; }
+.is-many .bay-who { font-size: calc(var(--uh) * 2.4); line-height: 0.95; }
+.later .is-many .side-count { font-size: calc(var(--uh) * 4.2); }
+.bay-free { display: grid; grid-auto-flow: column; align-items: center; gap: calc(var(--uw) * 0.6); }
+
+/* ---- upcoming events ------------------------------------------------------ */
+#events {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: calc(var(--uh) * 2.2);
+  padding: calc(var(--uh) * 1.9) calc(var(--uh) * 2.8) 0;
+  overflow: hidden;
+  min-height: 0;
+}
+#events-col { display: flex; flex-direction: column; min-height: 0; }
+#events-view { flex: 1 1 0; min-height: 0; overflow: hidden; }
+#events-track.is-sliding { transition: transform 1.4s cubic-bezier(0.45, 0, 0.2, 1); }
+.event { height: calc(var(--uh) * 36.8); overflow: hidden; }
+/* 4:3, the club's own format: anything flatter cuts its posters */
+.event-pic { height: calc(var(--uh) * 22.2); overflow: hidden; border-radius: var(--r-2); background: var(--sand); }
+.event-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.event.no-pic { height: auto; padding-bottom: calc(var(--uh) * 3.4); }
+.event-text { padding-top: calc(var(--uh) * 1.3); }
+.event-when { display: grid; grid-auto-flow: column; justify-content: start; align-items: baseline; gap: 0.35em; font-size: var(--t-2); font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.event-time { font-weight: 600; color: var(--ink-2); }
+.event-name {
+  margin-top: calc(var(--uh) * 0.5);
+  font-size: var(--t-2);
+  font-weight: 700;
+  line-height: 1.14;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.event.is-today .event-when > :first-child { background: var(--ocean); color: var(--shell); padding: 0 0.5em 0.06em; border-radius: 9em; }
+.events-empty { font-size: var(--t-2); color: var(--ink-2); }
+
+/* ---- the wave that changes the language ----------------------------------- */
+/* Two moves, not one: .is-in rolls over the screen and stays, the text is
+   swapped behind it, .is-out rolls away. If the TV is slow to redraw, the
+   wave just waits. The shape is 130 wide: 15 of wave, 100 of cover, 15. */
+/* ltr: the wave is wider than the screen, and an rtl page would hang it from
+   the other edge, so it would jump aside at the very moment of the swap */
+#wash { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; visibility: hidden; direction: ltr; }
+#wash.is-in, #wash.is-out { visibility: visible; }
+/* rolls in the reading direction of the language it brings */
+#wash.is-flipped { transform: scaleX(-1); }
+#wash svg { display: block; width: 130%; height: 100%; fill: var(--sky); transform: translateX(-100%); }
+#wash.is-in svg { animation: wash-in 0.75s cubic-bezier(0.4, 0, 0.5, 1) forwards; }
+#wash.is-out svg { animation: wash-out 0.8s cubic-bezier(0.5, 0, 0.6, 1) forwards; }
+@keyframes wash-in  { from { transform: translateX(-100%); } to { transform: translateX(-11.54%); } }
+@keyframes wash-out { from { transform: translateX(-11.54%); } to { transform: translateX(77%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}
