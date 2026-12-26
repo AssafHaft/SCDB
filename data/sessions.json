@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T07:05:21.922Z",
+  "updatedAt": "2026-12-26T07:10:33.354Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -94,8 +94,8 @@
           "nameEn": "Intermediate (M3)",
           "zone": "reef",
           "places": {
-            "right": 3,
-            "left": 4
+            "right": 2,
+            "left": 3
           },
           "capacity": {
             "right": 18,
@@ -115,7 +115,7 @@
           "zone": "reef",
           "places": {
             "right": 8,
-            "left": 5
+            "left": 4
           },
           "capacity": {
             "right": 15,
@@ -154,7 +154,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 1
+            "left": 0
           },
           "capacity": {
             "right": 20,
@@ -171,7 +171,7 @@
             ]
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         },
         {
