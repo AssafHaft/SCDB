@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRF Park TLV — Live</title>
+  <link rel="preload" href="../new/assets/fonts/early-bird.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css?v=1" />
+</head>
+<body>
+  <!-- #stage is a fixed 16:9 box (sized by js/dashboard.js off window
+       dimensions); on a 16:9 TV it fills the screen exactly, on any other
+       aspect ratio it letterboxes instead of stretching. -->
+  <div id="stage">
+
+  <!-- ======================= DASHBOARD =========================== -->
+  <div id="dashboard">
+
+    <header id="topbar">
+      <img class="logo" src="../new/assets/logo.svg" alt="SRF Park TLV" />
+      <div class="datetime">
+        <div id="clock">--:--</div>
+        <div id="date"></div>
+      </div>
+      <div class="weather">
+        <div class="wx-icon" id="weather-icon" aria-hidden="true"></div>
+        <div id="weather-temp"></div>
+        <div class="wx-lines">
+          <div id="weather-desc"></div>
+          <div id="weather-facts"></div>
+        </div>
+        <!-- The pool's own temperature: a thermometer standing in its water. -->
+        <div id="water"></div>
+      </div>
+    </header>
+
+    <!-- Left: the park's events. Right: the day as a list of sessions, in the
+         order they happen. Every row uses the same columns: level, name and
+         time, then the two sides of the water. -->
+    <div id="board">
+      <aside id="events">
+        <h2 id="events-title"></h2>
+        <div id="events-col">
+          <div id="events-pinned"></div>
+          <div id="events-view"><div id="events-track"></div></div>
+        </div>
+      </aside>
+
+      <main id="list">
+        <!-- What's in the water, and a surfer riding from its start to its end. -->
+        <section id="now">
+          <div class="now-what">
+            <h2 id="lbl-now"></h2>
+            <div id="now-rows"></div>
+          </div>
+          <div class="ride-card">
+            <div class="ride" id="ride" aria-hidden="true"></div>
+            <div id="ride-times"><span id="ride-start"></span><span id="ride-left"></span><span id="ride-end"></span></div>
+          </div>
+        </section>
+
+        <!-- The lead: the only row a passer-by can still act on right now, so it
+             stays the big one. -->
+        <section id="next">
+          <div class="next-what">
+            <div class="head"><h2 id="lbl-next"></h2><span class="flag" id="nx-when"></span></div>
+            <div class="next-id">
+              <div class="lv stamp" id="nx-level"></div>
+              <div class="next-name" id="nx-name"><span></span></div>
+            </div>
+            <div class="next-time"><span id="nx-time"></span><span id="nx-gear"></span></div>
+          </div>
+          <div class="next-spots">
+            <div class="head"><h2 id="lbl-spots"></h2><span id="nx-note"></span></div>
+            <div class="sides"><div class="side" id="nx-left"></div><div class="side" id="nx-right"></div></div>
+          </div>
+          <div class="swell" id="swell" aria-hidden="true"></div>
+        </section>
+
+        <!-- The sessions after it; as many as it takes to make four rows. -->
+        <section class="later" id="later-0"></section>
+        <section class="later" id="later-1"></section>
+        <section class="later" id="later-2"></section>
+        <!-- The next beginner lesson with room, always the last row. -->
+        <section class="later" id="bay"></section>
+      </main>
+    </div>
+
+  </div>
+
+  <!-- The wave that washes over the screen when the language changes. -->
+  <div id="wash" aria-hidden="true"></div>
+
+  </div> <!-- #stage -->
+
+  <!-- Invisible full-screen toggle. Tapping the top-right corner of the
+       screen puts the TV's browser into full screen (and back out), so
+       staff can hide the browser chrome without a keyboard. Deliberately
+       unlabelled: it's for staff, not for customers reading the wall. -->
+  <button id="fs-toggle" type="button" aria-label="Toggle full screen"></button>
+
+  <!-- Settings, wording, fonts and logo are the ones in /new/: change them
+       there, and bump the ?v= in both pages. -->
+  <script src="../new/js/config.js?v=29"></script>
+  <script src="../new/js/strings.js?v=29"></script>
+  <script src="js/dashboard.js?v=1"></script>
+</body>
+</html>
