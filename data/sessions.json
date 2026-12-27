@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T16:55:30.020Z",
+  "updatedAt": "2026-12-27T17:00:33.367Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -306,7 +306,7 @@
             "left": "Expert (T2 Only)"
           },
           "disabled": false,
-          "open": true,
+          "open": false,
           "special": false
         }
       ]
@@ -503,7 +503,7 @@
           "nameEn": "Ocean T (T3)",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 11,
             "left": 12
           },
           "capacity": {
