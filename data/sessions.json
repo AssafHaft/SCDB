@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T14:35:22.511Z",
+  "updatedAt": "2026-12-27T14:40:26.227Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -226,7 +226,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 13
+            "left": 11
           },
           "capacity": {
             "right": 15,
@@ -257,7 +257,7 @@
           "zone": "reef",
           "places": {
             "right": 0,
-            "left": 13
+            "left": 12
           },
           "capacity": {
             "right": 15,
@@ -337,18 +337,18 @@
         {
           "start": "09:00",
           "end": "10:00",
-          "level": "L7",
-          "levelName": "Pro",
-          "name": "Turns to Barrels",
-          "nameEn": "Turns to Barrels",
+          "level": "L6",
+          "levelName": "Pro Surfers",
+          "name": "2B Or Not 2B (B2+B3) - Barrel Fest",
+          "nameEn": "2B Or Not 2B (B2+B3) - Barrel Fest",
           "zone": "reef",
           "places": {
-            "right": 12,
-            "left": 12
+            "right": 15,
+            "left": 15
           },
           "capacity": {
-            "right": 12,
-            "left": 12
+            "right": 15,
+            "left": 15
           },
           "disabled": false,
           "open": true,
@@ -474,7 +474,7 @@
           "zone": "reef",
           "places": {
             "right": 19,
-            "left": 18
+            "left": 19
           },
           "capacity": {
             "right": 20,
