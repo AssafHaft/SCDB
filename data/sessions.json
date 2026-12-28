@@ -1,316 +1,8 @@
 {
-  "updatedAt": "2026-12-27T21:55:34.691Z",
+  "updatedAt": "2026-12-28T03:00:30.236Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
-    {
-      "date": "2026-12-27",
-      "sessions": [
-        {
-          "start": "07:00",
-          "end": "08:00",
-          "level": "L4",
-          "levelName": "Advanced",
-          "name": "Advanced (M4 Only)",
-          "nameEn": "Advanced (M4 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 15,
-            "left": 16
-          },
-          "capacity": {
-            "right": 18,
-            "left": 18
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "08:00",
-          "end": "09:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "T-Time Mega Turns (T1+T2)",
-          "nameEn": "T-Time Mega Turns (T1+T2)",
-          "zone": "reef",
-          "places": {
-            "right": 7,
-            "left": 3
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "09:00",
-          "end": "10:00",
-          "level": "L2",
-          "levelName": "Improvers",
-          "name": "Improvers (M2)",
-          "nameEn": "Improvers (M2)",
-          "zone": "reef",
-          "places": {
-            "right": 14,
-            "left": 17
-          },
-          "capacity": {
-            "right": 20,
-            "left": 20
-          },
-          "gear": {
-            "right": [
-              "softboard",
-              "wetsuit"
-            ],
-            "left": [
-              "softboard",
-              "wetsuit"
-            ]
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "10:00",
-          "end": "11:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "Expert (T2 Only)",
-          "nameEn": "Expert (T2 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 3,
-            "left": 1
-          },
-          "capacity": {
-            "right": 15,
-            "left": 12
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "11:00",
-          "end": "12:00",
-          "level": "L3",
-          "levelName": "Intermediate",
-          "name": "Intermediate (M3)",
-          "nameEn": "Intermediate (M3)",
-          "zone": "reef",
-          "places": {
-            "right": 11,
-            "left": 10
-          },
-          "capacity": {
-            "right": 18,
-            "left": 18
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "12:00",
-          "end": "13:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "Expert (T2 Only)",
-          "nameEn": "Expert (T2 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 2,
-            "left": 4
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "13:00",
-          "end": "14:00",
-          "level": "L7",
-          "levelName": "Pro",
-          "name": "Ocean T (T3)",
-          "nameEn": "Ocean T (T3)",
-          "zone": "reef",
-          "places": {
-            "right": 5,
-            "left": 5
-          },
-          "capacity": {
-            "right": 12,
-            "left": 12
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "14:00",
-          "end": "15:00",
-          "level": "L4",
-          "levelName": "Advanced",
-          "name": "Advanced (T1 Only)",
-          "nameEn": "Advanced (T1 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 1,
-            "left": 2
-          },
-          "capacity": {
-            "right": 18,
-            "left": 18
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "15:00",
-          "end": "16:00",
-          "level": "L6",
-          "levelName": "Pro Surfers",
-          "name": "Pro (T2+B2)",
-          "nameEn": "Pro (T2+B2)",
-          "zone": "reef",
-          "places": {
-            "right": 5,
-            "left": 5
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "16:00",
-          "end": "17:00",
-          "level": "L4",
-          "levelName": "Advanced",
-          "name": "Advanced (M4 Only)",
-          "nameEn": "Advanced (M4 Only)",
-          "zone": "reef",
-          "places": {
-            "right": 10,
-            "left": 10
-          },
-          "capacity": {
-            "right": 18,
-            "left": 18
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "17:00",
-          "end": "18:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "SRF LEAGUE COMP- *Open*",
-          "nameEn": "SRF LEAGUE COMP- *Open*",
-          "zone": "reef",
-          "places": {
-            "right": 0,
-            "left": 12
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabledSides": [
-            "right"
-          ],
-          "sideNames": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "sideNamesEn": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "18:00",
-          "end": "19:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "SRF LEAGUE COMP- *Open*",
-          "nameEn": "SRF LEAGUE COMP- *Open*",
-          "zone": "reef",
-          "places": {
-            "right": 0,
-            "left": 9
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabledSides": [
-            "right"
-          ],
-          "sideNames": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "sideNamesEn": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        },
-        {
-          "start": "19:00",
-          "end": "20:00",
-          "level": "L5",
-          "levelName": "Expert",
-          "name": "SRF LEAGUE COMP- *Open*",
-          "nameEn": "SRF LEAGUE COMP- *Open*",
-          "zone": "reef",
-          "places": {
-            "right": 0,
-            "left": 12
-          },
-          "capacity": {
-            "right": 15,
-            "left": 15
-          },
-          "disabledSides": [
-            "right"
-          ],
-          "sideNames": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "sideNamesEn": {
-            "right": "SRF LEAGUE COMP- *Open*",
-            "left": "Expert (T2 Only)"
-          },
-          "disabled": false,
-          "open": false,
-          "special": false
-        }
-      ]
-    },
     {
       "date": "2026-12-28",
       "sessions": [
@@ -773,6 +465,270 @@
           "capacity": {
             "right": 15,
             "left": 15
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "sessions": [
+        {
+          "start": "08:00",
+          "end": "09:00",
+          "level": "L4",
+          "levelName": "Advanced",
+          "name": "Advanced (M4 Only)",
+          "nameEn": "Advanced (M4 Only)",
+          "zone": "reef",
+          "places": {
+            "right": 18,
+            "left": 10
+          },
+          "capacity": {
+            "right": 18,
+            "left": 10
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "09:00",
+          "end": "10:00",
+          "level": "L5",
+          "levelName": "Expert",
+          "name": "Expert (T2 Only)",
+          "nameEn": "Expert (T2 Only)",
+          "zone": "reef",
+          "places": {
+            "right": 15,
+            "left": 15
+          },
+          "capacity": {
+            "right": 15,
+            "left": 15
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "10:00",
+          "end": "11:00",
+          "level": "L2",
+          "levelName": "Improvers",
+          "name": "Improvers (M2)",
+          "nameEn": "Improvers (M2)",
+          "zone": "reef",
+          "places": {
+            "right": 19,
+            "left": 19
+          },
+          "capacity": {
+            "right": 20,
+            "left": 19
+          },
+          "gear": {
+            "right": [
+              "softboard",
+              "wetsuit"
+            ],
+            "left": [
+              "softboard",
+              "wetsuit"
+            ]
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "11:00",
+          "end": "12:00",
+          "level": "L4",
+          "levelName": "Advanced",
+          "name": "Advanced (T1 Only)",
+          "nameEn": "Advanced (T1 Only)",
+          "zone": "reef",
+          "places": {
+            "right": 17,
+            "left": 15
+          },
+          "capacity": {
+            "right": 18,
+            "left": 18
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "12:00",
+          "end": "13:00",
+          "level": "L6",
+          "levelName": "Pro Surfers",
+          "name": "2B Or Not 2B (B2+B3) - Barrel Fest",
+          "nameEn": "2B Or Not 2B (B2+B3) - Barrel Fest",
+          "zone": "reef",
+          "places": {
+            "right": 12,
+            "left": 15
+          },
+          "capacity": {
+            "right": 15,
+            "left": 15
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "13:00",
+          "end": "14:00",
+          "level": "L5",
+          "levelName": "Expert",
+          "name": "T-Time Mega Turns (T1+T2)",
+          "nameEn": "T-Time Mega Turns (T1+T2)",
+          "zone": "reef",
+          "places": {
+            "right": 10,
+            "left": 15
+          },
+          "capacity": {
+            "right": 15,
+            "left": 15
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "14:00",
+          "end": "15:00",
+          "level": "L7",
+          "levelName": "Pro",
+          "name": "Ocean T (T3)",
+          "nameEn": "Ocean T (T3)",
+          "zone": "reef",
+          "places": {
+            "right": 12,
+            "left": 12
+          },
+          "capacity": {
+            "right": 12,
+            "left": 12
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "15:00",
+          "end": "16:00",
+          "level": "L5",
+          "levelName": "Expert",
+          "name": "Expert (T2 Only)",
+          "nameEn": "Expert (T2 Only)",
+          "zone": "reef",
+          "places": {
+            "right": 15,
+            "left": 14
+          },
+          "capacity": {
+            "right": 15,
+            "left": 15
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "15:30",
+          "end": "17:00",
+          "level": "L0",
+          "name": "שיעור גלישה למתחילים ב Bay - בוגרים מעל גיל 16",
+          "nameEn": "Beginners lesson in the Bay - Over 16 years",
+          "zone": "bay",
+          "side": "right",
+          "ageGroup": "adults",
+          "places": {
+            "bay": 6
+          },
+          "capacity": {
+            "bay": 7
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "16:00",
+          "end": "17:00",
+          "level": "L3",
+          "levelName": "Intermediate",
+          "name": "Intermediate (M3)",
+          "nameEn": "Intermediate (M3)",
+          "zone": "reef",
+          "places": {
+            "right": 18,
+            "left": 18
+          },
+          "capacity": {
+            "right": 18,
+            "left": 18
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "17:00",
+          "end": "18:00",
+          "level": "L4",
+          "levelName": "Advanced",
+          "name": "Advanced (T1 Only)",
+          "nameEn": "Advanced (T1 Only)",
+          "zone": "reef",
+          "places": {
+            "right": 18,
+            "left": 18
+          },
+          "capacity": {
+            "right": 18,
+            "left": 18
+          },
+          "disabled": false,
+          "open": true,
+          "special": false
+        },
+        {
+          "start": "18:00",
+          "end": "19:00",
+          "level": "L2",
+          "levelName": "Improvers",
+          "name": "Improvers (M2)",
+          "nameEn": "Improvers (M2)",
+          "zone": "reef",
+          "places": {
+            "right": 18,
+            "left": 20
+          },
+          "capacity": {
+            "right": 19,
+            "left": 20
+          },
+          "gear": {
+            "right": [
+              "softboard",
+              "wetsuit"
+            ],
+            "left": [
+              "softboard",
+              "wetsuit"
+            ]
           },
           "disabled": false,
           "open": true,
