@@ -32,12 +32,14 @@
 
   // Marks a name as Hebrew (.he) or Latin (.la), so the CSS can give it its own
   // reading direction whichever language the page is in. Short brackets stay
-  // in one piece: "Expert / (T2 Only)", never "Expert (T2 / Only)".
+  // in one piece: "Expert / (T2 Only)", never "Expert (T2 / Only)"; a dash
+  // ends a line, never starts one.
   const HEBREW = /[\u05D0-\u05EA]/;
   const words = (text, cls) => {
     const c = [cls, HEBREW.test(text) ? "he" : "la"].filter(Boolean).join(" ");
     return `<span class="${c}">${
-      esc(text).replace(/\([^()]{1,16}\)/g, (m) => m.replace(/ /g, "\u00A0"))}</span>`;
+      esc(text).replace(/\([^()]{1,16}\)/g, (m) => m.replace(/ /g, "\u00A0"))
+        .replace(/ - /g, "\u00A0- ").replace(/ #/g, "\u00A0#")}</span>`;
   };
 
   // Names vary a lot in length ("Pro (T2+B2)" vs "2B Or Not 2B (B2+B3) -
@@ -65,7 +67,7 @@
   // Wrap numbers in bidi isolates (LRI…PDI) so "06:00-07:00" never renders
   // reversed inside RTL text.
   const iso = (s) => "\u2066" + s + "\u2069";
-  const range = (s) => iso(`${s.start}\u2013${s.end}`);
+  const range = (s) => iso(`${s.start}-${s.end}`);
   const todayStr = (d) =>
     `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const nextDay = (d) => {
@@ -135,13 +137,54 @@
       `style="--lap:${lap};width:calc(var(--uh) * ${n * lap});height:calc(var(--uh) * ${crest + body})">` +
       `<path fill="currentColor" d="${d}V${h}H0Z"/></svg>`;
   }
+  // One print dot, as a piece of path.
+  const dot = (x, y, r) => {
+    const f = (n) => n.toFixed(2);
+    return `M${f(x - r)} ${f(y)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0`;
+  };
+  // The same water in print: over the first `fade` uh of depth the dots, `step`
+  // uh apart, grow until they close into a solid, so text can stand on it.
+  function dotsSVG(n, lap, crest, fade, body, step) {
+    const h = crest + fade + body, w = n * lap, cols = Math.round(lap / step), dx = lap / cols;
+    const surface = (x) => (crest / 2) * (1 + Math.sin((x / lap) * 2 * Math.PI));
+    let solid = `M0 ${h}`, dots = "";
+    for (let x = 0; x <= w; x += lap / 48) solid += `L${x} ${(surface(x) + fade).toFixed(2)}`;
+    for (let row = 0; (row * dx) / 2 < crest + fade + dx; row++) {
+      const y = (row * dx) / 2;
+      for (let i = 0; i < cols * n; i++) {
+        const x = (i + (row % 2) / 2) * dx, deep = (y - surface(x)) / fade;
+        if (deep > 0.03 && deep < 1.15) dots += dot(x, y, 0.53 * dx * Math.sqrt(Math.min(1, deep)));
+      }
+    }
+    return `<svg class="wave" viewBox="0 0 ${w} ${h}" ` +
+      `style="--lap:${lap};width:calc(var(--uh) * ${w});height:calc(var(--uh) * ${h})">` +
+      `<path fill="currentColor" d="${solid}V${h}Z"/><path fill="currentColor" d="${dots}"/></svg>`;
+  }
   const RIDE_LAP = 16; // uh: one wave under the surfer
 
-  // The language-change wave: wavy left and right edges, solid in between.
-  const WASH_SVG =
-    '<svg viewBox="0 0 1300 1000" preserveAspectRatio="none"><path d="M75 0' +
-    "c-100 67-100 133 0 200s100 133 0 200-100 133 0 200 100 133 0 200-100 133 0 200" +
-    'H1225c100-67 100-133 0-200s-100-133 0-200 100-133 0-200-100-133 0-200 100-133 0-200Z"/></svg>';
+  // The language-change wave: solid in between, and wavy left and right edges
+  // that dissolve into dots. The solid covers x 267 to 2044: the whole screen
+  // at the moment of the swap (see #wash in the CSS).
+  const WASH_SVG = (() => {
+    const W = 2311, REACH = 160, STEP = 31;
+    const edge = (y) => REACH + 53 * (1 - Math.sin((y / 200) * Math.PI));
+    let left = "", right = "", dots = "";
+    for (let y = 0; y <= 1000; y += 20) {
+      left += `L${edge(y).toFixed(0)} ${y}`;
+      right = `L${(W - edge(y)).toFixed(0)} ${y}` + right;
+    }
+    for (let row = 0; (row * STEP) / 2 <= 1000 + STEP; row++) {
+      const y = (row * STEP) / 2;
+      for (let x = ((row % 2) * STEP) / 2; x < edge(y) + STEP; x += STEP) {
+        const out = Math.max(0, (edge(y) - x) / REACH);
+        if (out < 0.98) {
+          const r = 0.53 * STEP * Math.sqrt(1 - out);
+          dots += dot(x, y, r) + dot(W - x, y, r);
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${W} 1000" preserveAspectRatio="none"><path d="M${left.slice(1)}${right}Z${dots}"/></svg>`;
+  })();
 
   const ARROW = {
     left: '<svg viewBox="0 0 50 32"><path d="M16 3L3 16L16 29M3 16H47"/></svg>',
@@ -304,7 +347,7 @@
     setClass(box, "side" + (what ? " has-what" : "") + (!open ? " is-shut"
       : free <= (CONFIG.lastSpots || 0) ? " is-last" : ""));
     const name = box.querySelector(".side-what");
-    if (name) fit(name, 3.4, 2.4);
+    if (name) fit(name, 3.4, 2.2);
   }
 
   // The next session is the only thing a passer-by can still act on, so it
@@ -314,7 +357,7 @@
     const when = $("nx-when"), note = $("nx-note");
     const showName = (text) => {
       setHTML($("nx-name"), words(text, "fit"));
-      fit($("nx-name"), 8.2, 4);
+      fit($("nx-name"), 9.4, 4.4);
     };
 
     if (!next) {
@@ -394,7 +437,7 @@
       const head = what === last ? "" : words(what);
       last = what;
       // Old numbers are not worth repeating here; the panel above says so.
-      return head + `<span class="bay-who">${who ? words(who) : ""}` +
+      return head + `<span class="bay-who">${who ? words(stale ? who : who + ":") : ""}` +
         `${stale ? "" : `<b>${esc(T.spotsN(s.free))}</b>`}</span>`;
     }).join("");
     setHTML($("bay"), list.length
@@ -425,10 +468,15 @@
     } else if (slot) {
       row(esc(sidesOf(slot)[0].level), sessionName(sidesOf(slot)[0]));
     }
-    if (lessons.length) row(words(T.bay), joinNames(lessons.map(sessionName)));
+    if (lessons.length) {
+      // Who it is for goes on a line of its own; with both sides of the reef
+      // above it there is no room, and the line over the cards says it anyway.
+      row(words(T.bay), joinNames(lessons.map((s) => rows.length > 1 ? sessionName(s).split(" - ")[0] : sessionName(s))));
+      rows.push(rows.pop().replace("\u00A0- ", "<br>"));
+    }
     setHTML($("now-rows"), `<div>${rows.join("") ||
       `<div class="now-row is-idle">${words(T.nothingInWater, "fit")}</div>`}</div>`);
-    fit($("now-rows"), 4.6, 2.5);
+    fit($("now-rows"), 3.6, 2.2);
 
     const run = slot || lessons[0];
     // The ride: from the session's start to its end, with the surfer at now.
@@ -519,7 +567,7 @@
       `<div class="event-when">${when}</div>` +
       (e.time ? `<div class="event-time">${iso(e.time)}</div>` : "") +
       // "SRF Lagoon Rippers | תחרות בוגרים": a line for each language.
-      `<div class="event-name">${e.title.split("|").map((s) => esc(s.trim())).join("<br>")}</div>`;
+      `<div class="event-name"><div>${e.title.split("|").map((s) => words(s.trim(), "fit")).join("")}</div></div>`;
     card.appendChild(text);
     return card;
   }
@@ -540,7 +588,12 @@
     return { pinned, shown, moves, count: rest.length, sig };
   }
 
+  const fitEvents = () => {
+    const names = document.querySelectorAll(".event-name");
+    for (let i = 0; i < names.length; i++) fit(names[i], 3.2, 2.3);
+  };
   function renderEvents(now) {
+    fitEvents();   // costs nothing unless a text, the stage or the fonts changed
     if (eventsSliding) return;
     const { pinned, shown, sig } = eventsPlan(now, eventsOffset);
     if (sig === lastEventsSig) return;
@@ -554,6 +607,7 @@
     if (!pinned && !shown.length) {
       track.innerHTML = `<div class="events-empty">${esc(T.noEvents)}</div>`;
     }
+    fitEvents();
   }
 
   // Slide on by one: the next card is added at the end, the whole row moves
@@ -566,6 +620,7 @@
     if (!next.moves || eventsSliding || langSwitching || !track.children.length) return;
     eventsSliding = true;
     track.appendChild(buildEvent(next.shown[next.shown.length - 1], now));
+    fitEvents();
     const step = track.children[1].getBoundingClientRect().left -
       track.children[0].getBoundingClientRect().left;
     track.classList.add("is-sliding");
@@ -642,21 +697,25 @@
       sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
     ].filter(Boolean)).slice(0, 2);
 
-    // This corner shares its row with the date, and both change length. When
-    // they would touch, "feels like" gives way first, then the second fact.
-    const line = $("weather-desc"), date = $("date"), desc = T.wmo[w.code] || "";
-    const full = [desc, T.feelsLike(Math.round(w.feels))].filter(Boolean).join(", ");
-    const key = [full, facts.join(""), date.textContent, $("water").textContent, uh, fontsReady].join("|");
-    if (line._fit === key) return;
-    line._fit = key;
-    const tight = () => {
-      const a = line.parentNode.parentNode.getBoundingClientRect(), b = date.getBoundingClientRect();
-      return Math.max(a.left - b.right, b.left - a.right) < 1.4 * uh;
-    };
-    setText(line, full);
-    setHTML($("weather-facts"), facts.join(""));
-    if (tight()) setText(line, desc);
-    if (tight()) setHTML($("weather-facts"), facts[0]);
+    // Two by two: what it looks like and how it feels, then the wind and the
+    // sun, or the warnings. This corner shares its row with the date and both
+    // change length; when they would touch, the least useful part goes.
+    const box = $("weather-lines"), date = $("date");
+    const desc = esc(T.wmo[w.code] || ""), feels = `<span>${esc(T.feelsLike(Math.round(w.feels)))}</span>`;
+    const top = `<span class="is-row">${desc}</span>`;
+    const ways = [
+      `<span>${desc}</span>${facts[0]}${feels}${facts[1] || ""}`,
+      warnings.length ? top + facts.join("") : top + feels + facts[0],
+      top + (warnings.length ? facts[0] : feels),
+    ];
+    const key = [ways[0], date.textContent, $("water").textContent, uh, fontsReady].join("|");
+    if (box._fit === key) return;
+    box._fit = key;
+    for (const way of ways) {
+      setHTML(box, way);
+      const a = box.parentNode.getBoundingClientRect(), b = date.getBoundingClientRect();
+      if (Math.max(a.left - b.right, b.left - a.right) >= 1.4 * uh) break;
+    }
   }
 
   // ---- everything, once a second -------------------------------------------
@@ -805,7 +864,7 @@
   // never arrives must not hold up the wall.
   function loadFonts() {
     if (!document.fonts || !document.fonts.load) return;
-    Promise.all(['400 20px "Early Bird"', '600 20px "Assistant"', '700 20px "Assistant"', '800 20px "Assistant"']
+    Promise.all(['400 20px "Early Bird"', '400 20px "SRF Park Hebrew"']
       .map((f) => document.fonts.load(f, "Aא")))
       .then(() => { fontsReady = true; }, (e) => console.warn("fonts failed:", e.message));
   }
@@ -815,7 +874,7 @@
     sizeStage();
     loadFonts();
     // drawings that never change; the CSS moves them
-    $("swell").innerHTML = waveSVG(4, 74, 5.5, 9) + waveSVG(5, 58, 4.5, 4);
+    $("swell").innerHTML = dotsSVG(4, 78, 6, 4.5, 7, 1.2) + dotsSVG(5, 58, 5, 3.5, 1.5, 1.6);
     $("ride").innerHTML = waveSVG(6, RIDE_LAP, 2.6, 5.4) + `<div class="surfer">${SURFER}</div>`;
     $("wash").innerHTML = WASH_SVG;
     window.addEventListener("resize", sizeStage);
