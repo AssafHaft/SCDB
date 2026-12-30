@@ -12,8 +12,9 @@ Two newer designs are on trial, so all three are online and read the same
 
 - **`/`** — the original design (`index.html`, `css/`, `js/`, `assets/`).
 - **`/new/`** — the new design (the same files, inside `new/`).
-- **`/list/`** — the new design's look, with the day as a list of sessions and
-  the events beside it. See "The session list" below.
+- **`/list/`** — the day as a list of sessions with the events beside it, in the
+  look `/new/` had before the park's updated brand book (December 2026). See
+  "The session list" below.
 
 To try one, open its address on the TV; to go back, open the main address.
 **Everything below describes `/new/`**: read `js/config.js` as
@@ -23,7 +24,7 @@ reads from `data/`: add fields, don't rename or remove them.
 
 When the trial ends: move the original into `old/`, the winner to the root,
 and delete the other. **`/list/` uses the settings, wording, fonts and logo in
-`new/`**, so if it wins, first move `new/js/config.js`, `new/js/strings.js`
+`new/`** (the Assistant files there are only for `/list/` now), so if it wins, first move `new/js/config.js`, `new/js/strings.js`
 and `new/assets/` into it. A page inside a folder reads its data from
 `../data/` (`sessionsUrl` / `eventsUrl` in `js/config.js`).
 
@@ -81,7 +82,9 @@ the weather needs a warning.
 
 It hangs in the lobby, so calm is a feature. An earlier version had a rolling
 line of all open sessions, the display font everywhere and hard frames; guests
-found it busy and hard to read. Before adding something, take something out.
+found it busy and hard to read. The park's own fonts are back everywhere, at
+the club's request, so size and empty space now do that work. Before adding
+something, take something out.
 
 Three rules are load-bearing. They're the difference between a screen staff
 trust and one they start apologising for:
@@ -179,8 +182,8 @@ top of its website. `extractWater()` in `scripts/parse-events.mjs` reads it
 off the events page, which is fetched anyway, into `water` in
 `data/events.json`. If the site stops showing it, the number is implausible,
 or the last reading is more than six hours old, the card is left out. The
-weather shares its row with the date, so when the two would touch "feels like"
-is left out.
+weather shares its row with the date, so when the two would touch the sunset
+goes first, then the wind.
 
 Display text lives in **`js/strings.js`** — one block per language, so a third
 language is a third block there, nothing else.
@@ -215,27 +218,30 @@ To correct a name on the TV, correct it in the club's booking system.
 
 ## Look
 
-The screen follows the SRF PARK TLV design system. The rules are written at
-the top of `css/style.css`; in short:
+The screen follows the SRF PARK TLV design system, updated in December 2026.
+The rules are written at the top of `css/style.css`; in short:
 
 - **Colour:** sand is the page, deep ocean the lead panel and the ink, sky blue
-  is water and free spots, yellow is "look at this now". Flat fields, soft
-  corners, no shadows.
-- **Type:** Assistant for everything you read: names, times, dates, sentences,
-  in both languages. Early Bird, the display face, only for the four headings,
-  the water temperature and the number of spots left. Not for levels: its "L6"
-  reads as "LG". It has no Hebrew letters, so Hebrew headings are in Assistant. Names that don't fit
-  step down in size (`fit()`), they are never cut off. Nothing on the wall is
-  smaller than 27px at 1080p.
-- **Motion:** slow water, and the surfer on it. Anything faster happens only
-  when something changed.
+  is water and free spots, yellow is "look at this now". Text is dark blue on
+  sand and sand on dark blue, never gray. Flat fields, square corners, no
+  shadows; where two tones meet in the water they do so in print dots.
+- **Type:** two fonts, one for each language, for everything but the logo.
+  Early Bird is for English and for numbers that stand alone, SRF Park Hebrew
+  for Hebrew. Both have one weight, so rank comes from size: a card's heading
+  is always larger than the names under it. The Hebrew letters are wider and
+  heavier, so in the cards, where names of both languages meet, Hebrew is set
+  at 80% to look the same size. Names that don't fit step down in size
+  (`fit()`), they are never cut off.
+- **Motion:** slow water, two swells of it in the lead panel, and the surfer.
+  Anything faster happens only when something changed.
 - **Event pictures** are framed 4:3, the format the club makes them in, so a
   poster never loses its edges.
 - **Fonts are in `assets/fonts/`**, not loaded from Google, so a TV with a
   poor connection can't fall back to a different look. `early-bird.woff2` is
   trimmed to the characters used here and has evened-out line metrics; the
   original sits lower on Linux and Android TVs than on a laptop. Early Bird is
-  a commercial font; Assistant is under the Open Font License.
+  a commercial font, and SRF Park Hebrew belongs to the park and is for park
+  use only: don't reuse either. Assistant is under the Open Font License.
 
 ## Two languages, one layout
 
