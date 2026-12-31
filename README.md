@@ -183,7 +183,7 @@ off the events page, which is fetched anyway, into `water` in
 `data/events.json`. If the site stops showing it, the number is implausible,
 or the last reading is more than six hours old, the card is left out. The
 weather shares its row with the date, so when the two would touch the sunset
-goes first, then the wind.
+goes first, then "feels like". The wind always stays.
 
 Display text lives in **`js/strings.js`** — one block per language, so a third
 language is a third block there, nothing else.
@@ -233,7 +233,10 @@ The rules are written at the top of `css/style.css`; in short:
   at 80% to look the same size. Names that don't fit step down in size
   (`fit()`), they are never cut off.
 - **Motion:** slow water, two swells of it in the lead panel, and the surfer.
-  Anything faster happens only when something changed.
+  The weather icon, the wind and the pool's thermometer move gently, and in the
+  last `urgentMinutes` a ring spreads from the countdown. Anything faster
+  happens only when something changed. Move and fade things; don't animate the
+  drawing of a line, it kept the processor half busy.
 - **Event pictures** are framed 4:3, the format the club makes them in, so a
   poster never loses its edges.
 - **Fonts are in `assets/fonts/`**, not loaded from Google, so a TV with a

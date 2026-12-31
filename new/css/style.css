@@ -258,7 +258,8 @@ html[lang="he"] #bay { font-size: calc(var(--uh) * 2.8); }
 html[lang="he"] .wx-lines, html[lang="he"] #date { font-size: calc(var(--uh) * 2.7); }   /* wider letters, same room */
 /* The pool's temperature: a small card of the pool's own water, the same as
    in "In the water now", with a thermometer and the number standing in it.
-   Always ltr, thermometer first. */
+   The water rises and falls and the thermometer floats on it, leaning a
+   little; the number holds still, to be read. Always ltr, thermometer first. */
 #water {
   position: relative;
   z-index: 0;            /* with overflow, so old browsers clip the water too */
@@ -273,8 +274,15 @@ html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
 #water:empty { display: none; }
 #water i { position: absolute; z-index: -1; left: 0; top: calc(var(--uh) * 3.3); color: var(--sky); }
 #water .front { z-index: 1; top: calc(var(--uh) * 4.5); opacity: 0.2; }   /* over the number's feet */
-#water .wave { animation-duration: 15s; }
-#water .front .wave { animation-duration: 21s; }
+#water .wave { animation-duration: 11s; }
+#water .front .wave { animation-duration: 16s; }
+#water i { animation: heave 6s ease-in-out infinite; }
+#water .thermo { animation: float 6s ease-in-out infinite; transform-origin: 50% 74%; }
+@keyframes heave { 0%, 100% { transform: translateY(calc(var(--uh) * 0.3)); } 50% { transform: translateY(calc(var(--uh) * -0.3)); } }
+@keyframes float {
+  0%, 100% { transform: translateY(calc(var(--uh) * 0.22)) rotate(-3.5deg); }
+  50%      { transform: translateY(calc(var(--uh) * -0.22)) rotate(3.5deg); }
+}
 #water b {
   display: block;
   padding: calc(var(--uh) * 1.05) calc(var(--uh) * 0.6) 0 calc(var(--uh) * 3.5);
@@ -290,7 +298,7 @@ html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
 
 /* Weather icon: inline SVG (old TV browsers can't be trusted with emoji) */
 .wx-icon { width: calc(var(--uh) * 7.6); height: calc(var(--uh) * 7.6); }
-.wx-icon svg { display: block; width: 100%; height: 100%; }
+.wx-icon svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .wx-sm { width: 1.35em; height: 1.35em; vertical-align: -0.34em; overflow: visible; }
 .i-sun { fill: var(--sun); }
 .i-ray { fill: none; stroke: var(--sun); stroke-width: 3.5; stroke-linecap: round; }
@@ -302,19 +310,24 @@ html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
 .i-wind, .i-hz { fill: none; stroke: var(--ocean); stroke-width: 2; stroke-linecap: round; }
 
 /* Weather motion. Translations are in SVG user units (1px = 1 unit of the
- * icon's viewBox), so they scale with the icon. Only the big icon moves; the
- * small ones beside the text hold still. */
-.a-spin  { animation: wx-spin 60s linear infinite; }
-.a-rock  { animation: wx-rock 10s ease-in-out infinite; }
-.a-drift { animation: wx-drift 10s ease-in-out infinite; }
-.a-drift.back { animation-delay: -5s; }
-.a-fall  { animation: wx-fall 1.6s linear infinite; }
-.a-flash { animation: wx-flash 6s linear infinite; }
+ * icon's viewBox), so they scale with the icon. The icon is small on the
+ * wall: much slower or shorter than this and it looks frozen. The wind's
+ * lines blow past one after the other, at the speed set in dashboard.js; the
+ * sun beside them is still. Move and fade only: redrawing a line on every
+ * frame (stroke-dashoffset) kept the processor half busy. */
+.a-spin  { animation: wx-spin 32s linear infinite; }
+.a-rock  { animation: wx-rock 7s ease-in-out infinite; }
+.a-drift { animation: wx-drift 7s ease-in-out infinite; }
+.a-drift.back { animation-delay: -3.5s; }
+.a-fall  { animation: wx-fall 1.2s linear infinite; }
+.a-flash { animation: wx-flash 5s linear infinite; }
+.a-gust  { animation: wx-gust 4s linear infinite; }
 @keyframes wx-spin  { to { transform: rotate(360deg); } }
 @keyframes wx-rock  { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-@keyframes wx-drift { 0%, 100% { transform: translateX(-2.5px); } 50% { transform: translateX(2.5px); } }
+@keyframes wx-drift { 0%, 100% { transform: translateX(-3.5px); } 50% { transform: translateX(3.5px); } }
 @keyframes wx-fall  { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
 @keyframes wx-flash { 0%, 84%, 88%, 92%, 100% { opacity: 1; } 86%, 90% { opacity: 0.15; } }
+@keyframes wx-gust  { 0% { transform: translateX(-3.5px); opacity: 0; } 15%, 85% { opacity: 1; } 100% { transform: translateX(3.5px); opacity: 0; } }
 
 /* ---- the next session (the lead) ---------------------------------------- */
 #next {
@@ -350,6 +363,7 @@ html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
 
 /* how long you have to decide */
 .flag {
+  position: relative;
   font-size: var(--t-2);
   line-height: 1;
   white-space: nowrap;
@@ -360,6 +374,19 @@ html[dir="rtl"] #water { margin-left: 0; margin-right: calc(var(--uw) * 0.5); }
 }
 .flag:empty { display: none; }
 .flag.is-soon { background: var(--sun); color: var(--ocean); }
+/* starting soon: a ring spreads from the tag, like one drop on still water */
+.flag.is-soon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  border: calc(var(--uh) * 0.35) solid var(--sun);
+  border-radius: var(--r);
+  animation: ring 3s ease-out infinite;
+}
+@keyframes ring { from { transform: scale(1); opacity: 1; } 70%, to { transform: scale(1.12, 1.5); opacity: 0; } }
 
 .next-what {
   display: grid;

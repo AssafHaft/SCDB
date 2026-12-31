@@ -693,20 +693,22 @@
     // Warnings, when there are any, take the place of the everyday facts.
     const warnings = others.concat(uvWarn);
     const facts = (warnings.length ? warnings : [
-      `<span>${WIND_ICON} ${Math.round(w.wind)} ${T.kmh}</span>`,
+      `<span>${windIcon(w.wind)} ${Math.round(w.wind)} ${T.kmh}</span>`,
       sun && `<span>${HORIZON_ICON} ${iso(hm(sun))}</span>`,
     ].filter(Boolean)).slice(0, 2);
 
     // Two by two: what it looks like and how it feels, then the wind and the
     // sun, or the warnings. This corner shares its row with the date and both
-    // change length; when they would touch, the least useful part goes.
+    // change length; when they would touch, the least useful part goes: the
+    // sun, then how it feels. The wind stays.
     const box = $("weather-lines"), date = $("date");
     const desc = esc(T.wmo[w.code] || ""), feels = `<span>${esc(T.feelsLike(Math.round(w.feels)))}</span>`;
     const top = `<span class="is-row">${desc}</span>`;
     const ways = [
       `<span>${desc}</span>${facts[0]}${feels}${facts[1] || ""}`,
       warnings.length ? top + facts.join("") : top + feels + facts[0],
-      top + (warnings.length ? facts[0] : feels),
+      top + facts.join(""),
+      top + facts[0],
     ];
     const key = [ways[0], date.textContent, $("water").textContent, uh, fontsReady].join("|");
     if (box._fit === key) return;
@@ -809,8 +811,15 @@
   }
 
   // Small inline symbols for the wind and sun lines (24x24, sized in em).
-  const WIND_ICON = '<svg class="wx-sm" viewBox="0 0 24 24"><path class="i-wind" ' +
-    'd="M2 9H13A3 3 0 1 0 10 6M2 13H18A3 3 0 1 1 15 16M2 17H9"/></svg>';
+  // Three lines blow past in turn, never two of them faint at once, and faster
+  // the windier it is: ~5s a pass when calm, down to 1.5s in a strong wind.
+  function windIcon(kmh) {
+    const dur = Math.max(1.5, 5.5 - Math.round(kmh) / 8);
+    return '<svg class="wx-sm" viewBox="0 0 24 24">' +
+      ["M2 9H13A3 3 0 1 0 10 6", "M2 13H18A3 3 0 1 1 15 16", "M2 17H9"].map((d, i) =>
+        `<path class="i-wind a-gust" style="animation-duration:${dur.toFixed(1)}s;animation-delay:-${(dur * i / 3).toFixed(1)}s" d="${d}"/>`).join("") +
+      "</svg>";
+  }
   // Half a sun on the horizon.
   const HORIZON_ICON = '<svg class="wx-sm" viewBox="0 0 24 24">' +
     '<path class="i-sun" d="M7.5 16A4.5 4.5 0 0 1 16.5 16Z"/>' +
