@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T09:30:23.805Z",
+  "updatedAt": "2026-12-31T09:35:30.120Z",
   "source": "https://srfparktlv.co.il/sessions",
   "parserOk": true,
   "days": [
@@ -125,8 +125,8 @@
           "nameEn": "Advanced (M4 Only)",
           "zone": "reef",
           "places": {
-            "right": 6,
-            "left": 7
+            "right": 7,
+            "left": 5
           },
           "capacity": {
             "right": 17,
@@ -145,7 +145,7 @@
           "nameEn": "Expert (T2 Only)",
           "zone": "reef",
           "places": {
-            "right": 6,
+            "right": 7,
             "left": 9
           },
           "capacity": {
@@ -185,7 +185,7 @@
           "nameEn": "T-Time Mega Turns (T1+T2)",
           "zone": "reef",
           "places": {
-            "right": 14,
+            "right": 10,
             "left": 10
           },
           "capacity": {
@@ -225,7 +225,7 @@
           "nameEn": "2B Or Not 2B (B2+B3) - Barrel Fest",
           "zone": "reef",
           "places": {
-            "right": 12,
+            "right": 13,
             "left": 13
           },
           "capacity": {
@@ -480,7 +480,7 @@
           "zone": "reef",
           "places": {
             "right": 12,
-            "left": 10
+            "left": 9
           },
           "capacity": {
             "right": 18,
